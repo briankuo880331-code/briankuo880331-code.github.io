@@ -1135,6 +1135,28 @@ body.intro .frame .freg{animation:fregIn .7s var(--expo) .75s both}
 }
 html,body{overflow-x:clip}
 .hbg{overflow:hidden}
+
+/* ===== v19: mobile home — spread over the full height: meta under the header, full-bleed work in the middle, title anchored above the footer ===== */
+@media (orientation:portrait),(max-width:768px){
+  #v-home{--ib:7rem;--top:calc(var(--hh) + 3.25rem);--bot:calc(var(--hh) + var(--ib) + 2.25rem);
+    --hw:calc(50vw - var(--pad));--hh2:calc(var(--hw) * .62);
+    --Y:calc(var(--top) + (100svh - var(--top) - var(--bot)) / 2)}
+  #v-home .cnt,#v-home .crea{top:calc(var(--hh) + 1.1rem)!important}
+  #v-home .info{top:auto!important;bottom:calc(var(--hh) + .75rem)!important;height:var(--ib)!important}
+  #v-home .info .g{inset:auto auto 0 0!important}
+  #v-home .info .c2{border-top:0;padding-top:0;margin-top:.45rem}
+}
+
+/* ===== v20: desktop home — text in the four corners of the cross's quadrants ===== */
+@media (orientation:landscape) and (min-width:769px){
+  #v-home .cnt{left:var(--pad)!important;right:auto!important;top:calc(var(--hh) + 1.75rem)!important;margin:0!important;width:auto!important;gap:.6rem!important}
+  #v-home .cnt .bar{display:block!important}
+  #v-home .crea{left:auto!important;right:var(--pad)!important;top:calc(var(--hh) + 1.75rem)!important}
+  #v-home .crea ul{inset:0 0 auto auto!important}
+  #v-home .info{left:var(--pad)!important;right:auto!important;top:auto!important;bottom:calc(var(--hh) + 1.75rem)!important;width:min(40vw,34rem)!important;height:6.5rem!important;text-align:left}
+  #v-home .info .g{inset:auto auto 0 0!important}
+  #v-home .info .t{font-size:1.75rem;letter-spacing:.06em}
+}
 </style>
 </head>
 <body data-view="home" class="intro lock">
