@@ -1227,6 +1227,8 @@ a.yw:hover .ynm2 b{transform:none!important}
 .ynm2 b{transform:none!important}
 @media (hover:hover){.yl li:hover .roll>span:first-child{transform:translateY(-105%)}.yl li:hover .roll>span+span{transform:none}}
 .st2 .v{font-variant-numeric:tabular-nums}
+.iasub.one .iapath{grid-column:2}
+@media (max-width:768px){.iasub.one .iapath{grid-column:1}}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1670,10 +1672,8 @@ a.yw:hover .ynm2 b{transform:none!important}
             <div class="iroot"><b>首頁</b><small>${p.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</small></div>
             <div class="ibus">${p.sitemap.map(nd=>`<div class="inode"><div class="ib"><b>${nd[0]}</b><span class="tg">${nd[1].split('').map(a=>`<i class="au ${a}">${AUD[a]}</i>`).join('')}</span></div>${iKids(nd[2])}</div>`).join('')}</div>
           </div>
-          <div class="iasub">
-            <div class="iabf"><p class="lbl">Before → After　改版前後</p>
-              ${p.ia.old?'':`<p class="inote">${p.ia.oldNote}</p>`}
-              <ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+          <div class="iasub${p.ia.old?'':' one'}">
+            ${p.ia.old?`<div class="iabf"><p class="lbl">Before → After　改版前後</p><ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
             <div class="iapath"><p class="lbl">Key paths　關鍵路徑</p>
               <ul>${p.ia.tasks.map(t=>`<li><span class="au ${t[0]}">${AUD[t[0]]}</span><div><b>${t[1]}</b><p class="pth"><span>首頁</span>${t.slice(2).map(x=>`<i></i><span>${x}</span>`).join('')}</p></div><em>${t.length-2}<small>${t.length-2>1?'clicks':'click'}</small></em></li>`).join('')}</ul></div>
           </div>
