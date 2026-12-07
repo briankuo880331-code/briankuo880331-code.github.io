@@ -1157,6 +1157,70 @@ html,body{overflow-x:clip}
   #v-home .info .g{inset:auto auto 0 0!important}
   #v-home .info .t{font-size:1.75rem;letter-spacing:.06em}
 }
+
+/* ===== v21: Information Architecture as a sitemap tree + before/after + key paths ===== */
+.ia2{padding:1.875rem 0 2.5rem}
+.ac{display:inline-flex;align-items:center;height:1.25rem;padding:0 .45rem;font-size:.6875rem;font-style:normal;letter-spacing:.04em;border:1px solid var(--white);white-space:nowrap}
+.ac.C{background:var(--white);color:var(--bg1)}
+.ac.I{background:transparent;color:var(--white)}
+.ac.J{background:var(--bg2);border-color:var(--bg2);color:var(--white)}
+.ileg{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+.ileg .lbl{margin-left:.5rem}
+.itree{overflow-x:auto;padding-bottom:.5rem}
+.iroot{display:flex;flex-direction:column;align-items:center;gap:.2rem;width:fit-content;margin:0 auto;padding:.7rem 1.75rem;border:1px solid var(--white);position:relative}
+.iroot b{font-weight:500;font-size:.9375rem}
+.iroot small{font-size:.6875rem;color:var(--ink2)}
+.iroot::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:1.5rem;background:var(--white)}
+.ibus{display:grid;grid-template-columns:repeat(var(--n),minmax(8.5rem,1fr));gap:0;margin-top:1.5rem;min-width:calc(var(--n) * 8.5rem)}
+.inode{position:relative;padding:1.5rem .5rem 0}
+.inode::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--white)}
+.inode:first-child::before{left:50%}.inode:last-child::before{right:50%}
+.inode:only-child::before{display:none}
+.inode::after{content:"";position:absolute;top:0;left:50%;width:1px;height:1.5rem;background:var(--white)}
+.ib{border:1px solid var(--border-a);background:var(--bg1);padding:.65rem .7rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.ib b{font-weight:500;font-size:.875rem;line-height:1.4}
+.ib .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem}
+.ib .ac{height:1.1rem;font-size:.625rem;padding:0 .35rem}
+.ik{margin:.75rem 0 0 .9rem;border-left:1px solid var(--border-a)}
+.ik li{position:relative;padding:.28rem 0 .28rem .8rem;font-size:.75rem;line-height:1.5;color:var(--ink2)}
+.ik li::before{content:"";position:absolute;left:0;top:.95rem;width:.55rem;height:1px;background:var(--border-a)}
+.ik li:last-child{background:linear-gradient(var(--bg1),var(--bg1)) -1px .98rem/1px calc(100% - .98rem) no-repeat}
+.ik .grp>span{color:var(--white);font-weight:500}
+.ik .grp ul{margin:.2rem 0 0 .2rem;border-left:1px solid var(--border)}
+.ik .grp ul li{font-size:.6875rem;padding:.18rem 0 .18rem .7rem}
+.ik .grp ul li::before{top:.75rem;width:.45rem;background:var(--border)}
+.ik .grp ul li:last-child{background:linear-gradient(var(--bg1),var(--bg1)) -1px .78rem/1px calc(100% - .78rem) no-repeat}
+.iasub{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;padding-top:2.25rem;border-top:1px solid var(--border)}
+.iasub>div>.lbl{margin-bottom:1.25rem}
+.iold{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.iold ul{display:flex;flex-wrap:wrap;gap:.35rem}
+.iold li{font-size:.75rem;color:var(--ink2);padding:.15rem .5rem;border:1px dashed var(--border-a)}
+.inote{font-size:.8125rem;line-height:1.9;color:var(--ink2);margin-bottom:1.25rem}
+.ichg li{position:relative;padding:.7rem 0 .7rem 1.4rem;border-top:1px solid var(--border);font-size:.8125rem;line-height:1.8}
+.ichg li::before{content:"→";position:absolute;left:0;top:.7rem;color:var(--ink3)}
+.iapath li{display:grid;grid-template-columns:4.25rem 1fr auto;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid var(--border)}
+.iapath li .ac{justify-self:start}
+.iapath b{font-weight:500;font-size:.875rem}
+.pth{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.35rem;font-size:.75rem;color:var(--ink2)}
+.pth i{width:.4rem;height:.4rem;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);opacity:.6}
+.pth span:last-child{color:var(--white)}
+.iapath em{font-style:normal;font-size:1.5rem;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.iapath em small{display:block;font-size:.625rem;color:var(--ink3);letter-spacing:.06em;margin-top:.2rem}
+@media (max-width:768px){
+  .iroot{margin:0}
+  .iroot::after{left:1.25rem}
+  .ibus{display:block;min-width:0;margin:1.5rem 0 0 1.25rem;border-left:1px solid var(--white)}
+  .inode{padding:0 0 1rem 1.25rem}
+  .inode:last-child{background:linear-gradient(var(--bg1),var(--bg1)) -1px 1.2rem/1px calc(100% - 1.2rem) no-repeat}
+  .inode::before{top:1.2rem;left:0!important;right:auto!important;width:1.25rem;display:block!important}
+  .inode::after{display:none}
+  .ib{flex-direction:row;justify-content:space-between;text-align:left}
+  .iasub{grid-template-columns:1fr;gap:2.5rem}
+}
+
+/* ===== v22: no category labels / filter tabs (only 4 works) ===== */
+.wbar,#v-home .crea,.wcard .ccr{display:none!important}
+.wbar+.wlist{border-top:1px solid var(--border)}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1371,7 +1435,11 @@ html,body{overflow-x:clip}
   const arr='<svg viewBox="0 0 14 12" fill="none" stroke="currentColor"><path d="M0 6h13M8 1l5 5-5 5"/></svg>';
 
   const P=[
-    {key:'fusheng',zh:'復盛應用科技',en:'Fusheng Precision',client:'復盛應用科技股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2025.12',
+    {key:'fusheng',
+     ia:{rule:'以「誰在看」分區：客戶看產業應用與技術，投資人看財務與治理，求職者看人力資源。',
+       old:['關於復盛應用','產品應用','服務','投資人關係','環境保護與安全','人力資源'],
+       changes:['舊站多為單頁介紹，新版把產業應用、服務與技術拆成 7 個與 11 個獨立頁面','投資人關係擴充為公司概況、財務資訊、公司治理、股東資訊四大類','環境保護與安全升級為 ESG 專區，新增重大議題、價值鏈、ESG 資料庫','新增新聞中心與聯絡表單（舊站僅提供 email 連結）'],
+       tasks:[['C','了解加工技術','服務與技術','鍛造'],['I','查看月營收','投資人專區','財務資訊','月營收報告'],['J','了解職缺與福利','人力資源']]},zh:'復盛應用科技',en:'Fusheng Precision',client:'復盛應用科技股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2025.12',
      crea:['Website','IR','ESG'],url:'https://www.fusheng-precision.com/',lead:'全球最大高爾夫球具製造商',
      langs:['繁體中文','English'],duration:'4–5',solo:false,ai:'',roleNote:'此案初期由主管發想提案，後續由我接續設計，並完成全站頁面建置。',
      brief:['復盛應用科技是全球最大的高爾夫球具製造商，市占超過四成，製造據點橫跨台灣、中國、越南、泰國等，並以同一套精密製造能量延伸至運動休閒、手工具、航太與車用等多元領域。作為上市公司，企業官網必須同時面對三種對象：向海外品牌客戶證明製造實力、向投資人提供透明即時的財務與治理資訊、向社會傳達永續承諾。','本專案從資訊架構重新梳理，整合企業介紹、產業應用、技術服務、投資人關係、ESG 與人才招募，建構一個層次清楚的多語系企業平台，讓一家七十年的製造集團以符合國際大廠規格的數位門面與世界對話。'],
@@ -1389,7 +1457,11 @@ html,body{overflow-x:clip}
      type:[['H1','52px / 700','技術驅動未來',52,700],['H2','42px / 700','全球最大高爾夫球具製造商',42,700],['H3','28px / 700','股東專欄',28,700],['副標','24px / 700','實事求是、精益求精',24,700],['內文','16px / 400・行高 1.8','復盛應用深耕精密金屬製造超過 40 年',16,400],['輔助','15px / 400','Copyright © 2026',15,400]],
      home:'L:fusheng/home',
      pages:[['關於復盛應用','L:fusheng/about','Website'],['產業應用','L:fusheng/industry','Website'],['產業應用 — 航太','L:fusheng/aerospace','Website'],['產業應用 — 高爾夫','L:fusheng/golf','Website'],['服務與技術','L:fusheng/service','Website'],['服務與技術 — 碳纖維','L:fusheng/carbon','Website'],['人力資源','L:fusheng/hr','Website'],['投資人專區','L:fusheng/ir','IR'],['投資人專區 — 內頁 01','L:fusheng/ir-1','IR'],['投資人專區 — 內頁 02','L:fusheng/ir-2','IR'],['投資人專區 — 內頁 03','L:fusheng/ir-3','IR'],['ESG 總覽','L:fusheng/esg','ESG'],['ESG — 永續環境','L:fusheng/environment','ESG'],['ESG — 風險資訊','L:fusheng/risk','ESG'],['ESG — 健康安全','L:fusheng/safety','ESG']]},
-    {key:'angle',zh:'意力室內設計',en:'Angle Space Design',client:'AD 意力室內裝修有限公司',category:'品牌形象官網・作品集網站',year:'2026.03',
+    {key:'angle',
+     ia:{rule:'以「客戶決策順序」排列：先認識團隊，再看作品與案例，最後了解流程並聯絡。',
+       old:['關於意力','精選作品','歷年案例','裝修流程','辦公室設計秘笈','聯絡我們'],
+       changes:['保留原有 6 個主選單，舊客戶熟悉的路徑不變','作品分成「精選作品」深入介紹與「歷年案例」快速瀏覽兩層','秘笈文章改為可分類的內頁，方便持續新增'],
+       tasks:[['C','看同類型辦公室案例','精選作品','作品內頁'],['C','了解裝修流程與時程','裝修流程'],['C','聯絡估價','聯絡我們']]},zh:'意力室內設計',en:'Angle Space Design',client:'AD 意力室內裝修有限公司',category:'品牌形象官網・作品集網站',year:'2026.03',
      crea:['Website','Branding'],url:'https://www.anglespace.com.tw/',lead:'為空間賦能，從專業設計開始',
      langs:['繁體中文'],duration:'2–3',solo:true,ai:'',roleNote:'從提案發想到全站頁面建置，由我個人獨立完成。',
      brief:['AD 意力室內裝修成立於 2012 年，是一支專注於企業辦公空間的設計與工程團隊，服務範圍從空間策略規劃、室內設計、施工監造，到機電、消防、弱電與家具整合，客戶橫跨企業總部、跨國辦公室、研發中心與醫療診所，並以台北總公司與台中分公司同步服務全台。','隨著案量與服務範圍持續擴大，原有網站已無法完整呈現團隊「專業、務實、傾聽」的核心價值與十多年累積的工程實績。本專案為其重新規劃企業官網，整合公司介紹、精選作品、歷年案例、裝修流程與設計知識，讓企業客戶能快速了解意力的整合能力與作業方式。'],
@@ -1401,7 +1473,11 @@ html,body{overflow-x:clip}
      type:[['H1','48px / 500','為空間賦能',48,500],['H2','36px / 500','精選作品',36,500],['內文','18px / 400・行高 1.6','專業、務實、傾聽',18,400],['輔助','16px / 400','台北總公司・台中分公司',16,400],['標籤','15px / 400・字距 1.2','OFFICE DESIGN',15,400]],
      home:'L:angle/home',
      pages:[['關於意力','L:angle/about','Website'],['精選作品','L:angle/works','Website'],['作品內頁 01','L:angle/work-detail','Website'],['作品內頁 02','L:angle/work-detail2','Website'],['歷年案例','L:angle/cases','Website'],['裝修流程','L:angle/process','Website'],['辦公室設計秘笈','L:angle/guide','Website'],['秘笈內頁','L:angle/guide-detail','Website'],['聯絡我們','L:angle/contact','Website']]},
-    {key:'chunho',zh:'春賀營造',en:'Chunho Construction',client:'春賀營造工程股份有限公司',category:'企業官網',year:'2026.02',
+    {key:'chunho',
+     ia:{rule:'以「業主最在意的事」排序：先建立信任（關於、服務流程），再用案例證明，最後聯絡。',
+       old:null,oldNote:'春賀過去沒有正式官網，這是第一個完整的企業網站，架構從零規劃。',
+       changes:['收斂為 5 個主選單，一個月內完成上線','服務內容以六階段流程呈現，回應業主對過程透明度的疑慮','最新消息獨立成區，讓工程進度與實績可持續更新'],
+       tasks:[['C','看過往工程實績','案例展示'],['C','了解施工流程','服務內容'],['C','聯絡洽詢','聯絡我們']]},zh:'春賀營造',en:'Chunho Construction',client:'春賀營造工程股份有限公司',category:'企業官網',year:'2026.02',
      crea:['Website','Branding'],url:'https://www.chunho.com.tw/',lead:'以制度奠定品質，從細節凝聚信任',
      langs:['繁體中文'],duration:'1',solo:true,ai:'',roleNote:'從提案發想到全站頁面建置，由我個人獨立完成。',
      brief:['春賀營造工程股份有限公司位於桃園平鎮，深耕在地二十年，專精廠房與住宅新建，服務範圍涵蓋營造統包、舊屋翻新、房屋修繕、自地自建、鋼構廠房與危老改建。團隊具備公共工程品管與工地主任證照，並在設計階段導入 BIM 建築資訊模型，施工過程以影像全程紀錄，讓業主隨時掌握進度。','隨著業務從單一營造延伸到設計施工一條龍，原有形象已不足以呈現春賀「制度化品管、透明化流程」的核心價值。本專案為其建立第一個完整的企業官網，整合公司介紹、服務項目、六階段服務流程、實績案例與最新消息，建立進一步洽談的信任基礎。'],
@@ -1413,7 +1489,11 @@ html,body{overflow-x:clip}
      type:[['H1','55px / 700','以制度奠定品質',55,700],['H2','36px / 700','服務內容',36,700],['H3','28px / 500','六階段服務流程',28,500],['內文','17px / 400・行高 1.6','營造統包、舊屋翻新、自地自建',17,400],['標籤','16px / 600・大寫','OUR SERVICE',16,600,'"Chakra Petch",sans-serif']],
      home:'L:chunho/home',
      pages:[['關於我們','L:chunho/about','Website'],['服務內容','L:chunho/service','Website'],['案例展示','L:chunho/works','Website'],['最新消息','L:chunho/news','Website'],['最新消息內頁','L:chunho/news-detail','Website'],['聯絡我們','L:chunho/contact','Website']]},
-    {key:'yuanjen',zh:'元禎企業',en:'Yuan Jen Enterprises',client:'元禎企業股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2026.06',
+    {key:'yuanjen',
+     ia:{rule:'以「使用者身分」分區，而不是公司部門：客戶找產品、投資人找治理與財務、求職者找職缺。',
+       old:['關於元禎','產品介紹','投資人園地','公司治理','企業社會責任','利害關係人專區','聯絡我們'],
+       changes:['公司治理、利害關係人專區併入投資人專區，主選單由 7 個精簡為 6 個','產品由品項分類（化學品、塑膠原料、溶劑…）改為依事業部分類，與業務窗口對應','企業社會責任升級為企業永續發展','新增人才招募，讓求職者有獨立入口'],
+       tasks:[['C','找潤滑油產品','產品介紹','潤滑油部'],['I','查公司治理資訊','投資人專區','公司治理'],['J','看職缺','人才招募']]},zh:'元禎企業',en:'Yuan Jen Enterprises',client:'元禎企業股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2026.06',
      crea:['Website','IR','ESG'],url:'https://www.yuanjen.com/',lead:'深耕產業應用與法規需求，協助客戶安心選料、穩定使用',
      langs:['繁體中文','English'],duration:'2',solo:true,ai:'',roleNote:'從提案發想到全站頁面建置，由我個人獨立完成。',
      brief:['元禎企業股份有限公司創立於 1977 年，並於 2000 年在台灣證券市場掛牌上市，是國內外知名石化廠的專業代理商，專營工業用化學品、溶劑、塑膠原料、油品與永續材料的經銷貿易，並擁有倉儲、分裝與運輸車隊，提供從原料代理到物流配送的一站式服務。','作為上市公司，官網需要同時面對下游客戶、投資人與社會大眾。本專案為其重新規劃多語系企業官網，整合公司介紹、產品介紹、投資人專區、企業永續發展、人才招募與聯絡管道，讓一家近五十年的石化貿易公司，以現代、清楚的數位形象與客戶及股東溝通。'],
@@ -1545,6 +1625,7 @@ html,body{overflow-x:clip}
   window.__px={pixelate,resetPx,watchPx};
 
   const countPages=sm=>{ let n=1; const walk=a=>a.forEach(x=>{ n++; if(Array.isArray(x)&&Array.isArray(x[1])) walk(x[1]); }); sm.forEach(n0=>{ n++; if(n0[2]) walk(n0[2]); }); return n; };
+  const iKids=k=>k&&k.length?`<ul class="ik">${k.map(x=>Array.isArray(x)?`<li class="grp"><span>${x[0]}</span><ul>${x[1].map(y=>`<li>${y}</li>`).join('')}</ul></li>`:`<li>${x}</li>`).join('')}</ul>`:'';
   const kidList=(kids,lim)=>{ if(!kids) return ''; const shown=kids.slice(0,lim), rest=kids.length-shown.length;
     return `<ul class="skids">${shown.map(k=>Array.isArray(k)?`<li>${k[0]}${kidList(k[1],3)}</li>`:`<li>${k}</li>`).join('')}${rest>0?`<li class="more">+ ${rest} more</li>`:''}</ul>`; };
   const MOBILE=(k,n)=>`images/${k}/m${n}.webp`;
@@ -1576,12 +1657,20 @@ html,body{overflow-x:clip}
         <div class="povt"><h3>專案背景</h3>${p.brief.map(t=>`<p>${t}</p>`).join('')}<h3>設計理念</h3>${p.concept.map(t=>`<p>${t}</p>`).join('')}</div></div></div>
 
       <section class="psx">
-        ${sec('Information Architecture','資訊架構','依網站實際選單整理的頁面層級，並標示每個主選單主要服務的對象。')}
-        <div class="pbody"><div class="in2 smap">
-          <div class="aleg">${Object.entries(AUD).map(([k,v])=>`<span class="${aus.has(k)?'':'off'}"><i class="mk ${k}">${v[0]}</i>${v}${aus.has(k)?'':'（本案不適用）'}</span>`).join('')}</div>
-          <div class="sroot"><b>首頁</b><span class="lbl">${p.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</span></div>
-          <div class="scols">${p.sitemap.map(nd=>`<div class="scol"><p class="h">${nd[0]}</p><div class="mks">${nd[1].split('').map(a=>`<i class="mk ${a}" title="${AUD[a]}">${AUD[a][0]}</i>`).join('')}</div>${kidList(nd[2],4)}</div>`).join('')}</div>
-          <div class="smeta"><div><span class="lbl">Main menu</span><b>${p.sitemap.length}</b><span class="lbl">個主選單</span></div><div><span class="lbl">Pages</span><b>${total}</b><span class="lbl">個頁面（含首頁）</span></div><div><span class="lbl">Audience</span><b>${aus.size}</b><span class="lbl">種主要受眾</span></div></div>
+        ${sec('Information Architecture','資訊架構',p.ia.rule)}
+        <div class="pbody"><div class="in2 ia2">
+          <div class="ileg">${Object.entries(AUD).filter(([k])=>aus.has(k)).map(([k,v])=>`<span class="ac ${k}">${v}</span>`).join('')}<span class="lbl">標示每個主選單主要服務的對象</span></div>
+          <div class="itree" style="--n:${p.sitemap.length}">
+            <div class="iroot"><b>首頁</b><small>${p.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</small></div>
+            <div class="ibus">${p.sitemap.map(nd=>`<div class="inode"><div class="ib"><b>${nd[0]}</b><span class="tg">${nd[1].split('').map(a=>`<i class="ac ${a}">${AUD[a]}</i>`).join('')}</span></div>${iKids(nd[2])}</div>`).join('')}</div>
+          </div>
+          <div class="iasub">
+            <div class="iabf"><p class="lbl">Before → After　改版前後</p>
+              ${p.ia.old?`<div class="iold"><span class="lbl">舊站主選單</span><ul>${p.ia.old.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:`<p class="inote">${p.ia.oldNote}</p>`}
+              <ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+            <div class="iapath"><p class="lbl">Key paths　關鍵路徑</p>
+              <ul>${p.ia.tasks.map(t=>`<li><span class="ac ${t[0]}">${AUD[t[0]]}</span><div><b>${t[1]}</b><p class="pth"><span>首頁</span>${t.slice(2).map(x=>`<i></i><span>${x}</span>`).join('')}</p></div><em>${t.length-2}<small>${t.length-2>1?'clicks':'click'}</small></em></li>`).join('')}</ul></div>
+          </div>
         </div></div>
       </section>
 
