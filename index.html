@@ -1160,10 +1160,10 @@ html,body{overflow-x:clip}
 
 /* ===== v21: Information Architecture as a sitemap tree + before/after + key paths ===== */
 .ia2{padding:1.875rem 0 2.5rem}
-.ac{display:inline-flex;align-items:center;height:1.25rem;padding:0 .45rem;font-size:.6875rem;font-style:normal;letter-spacing:.04em;border:1px solid var(--white);white-space:nowrap}
-.ac.C{background:var(--white);color:var(--bg1)}
-.ac.I{background:transparent;color:var(--white)}
-.ac.J{background:var(--bg2);border-color:var(--bg2);color:var(--white)}
+.au{display:inline-flex;align-items:center;height:1.25rem;padding:0 .45rem;font-size:.6875rem;font-style:normal;letter-spacing:.04em;border:1px solid var(--white);white-space:nowrap}
+.au.C{background:var(--white);color:var(--bg1)}
+.au.I{background:transparent;color:var(--white)}
+.au.J{background:var(--bg2);border-color:var(--bg2);color:var(--white)}
 .ileg{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
 .ileg .lbl{margin-left:.5rem}
 .itree{overflow-x:auto;padding-bottom:.5rem}
@@ -1180,7 +1180,7 @@ html,body{overflow-x:clip}
 .ib{border:1px solid var(--border-a);background:var(--bg1);padding:.65rem .7rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.45rem}
 .ib b{font-weight:500;font-size:.875rem;line-height:1.4}
 .ib .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem}
-.ib .ac{height:1.1rem;font-size:.625rem;padding:0 .35rem}
+.ib .au{height:1.1rem;font-size:.625rem;padding:0 .35rem}
 .ik{margin:.75rem 0 0 .9rem;border-left:1px solid var(--border-a)}
 .ik li{position:relative;padding:.28rem 0 .28rem .8rem;font-size:.75rem;line-height:1.5;color:var(--ink2)}
 .ik li::before{content:"";position:absolute;left:0;top:.95rem;width:.55rem;height:1px;background:var(--border-a)}
@@ -1199,7 +1199,7 @@ html,body{overflow-x:clip}
 .ichg li{position:relative;padding:.7rem 0 .7rem 1.4rem;border-top:1px solid var(--border);font-size:.8125rem;line-height:1.8}
 .ichg li::before{content:"→";position:absolute;left:0;top:.7rem;color:var(--ink3)}
 .iapath li{display:grid;grid-template-columns:4.25rem 1fr auto;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid var(--border)}
-.iapath li .ac{justify-self:start}
+.iapath li .au{justify-self:start}
 .iapath b{font-weight:500;font-size:.875rem}
 .pth{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.35rem;font-size:.75rem;color:var(--ink2)}
 .pth i{width:.4rem;height:.4rem;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);opacity:.6}
@@ -1221,6 +1221,12 @@ html,body{overflow-x:clip}
 /* ===== v22: no category labels / filter tabs (only 4 works) ===== */
 .wbar,#v-home .crea,.wcard .ccr{display:none!important}
 .wbar+.wlist{border-top:1px solid var(--border)}
+
+/* ===== v23: works-by-year rows roll like the work cards (no indent) ===== */
+a.yw:hover .ynm2 b{transform:none!important}
+.ynm2 b{transform:none!important}
+@media (hover:hover){.yl li:hover .roll>span:first-child{transform:translateY(-105%)}.yl li:hover .roll>span+span{transform:none}}
+.st2 .v{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1657,19 +1663,19 @@ html,body{overflow-x:clip}
         <div class="povt"><h3>專案背景</h3>${p.brief.map(t=>`<p>${t}</p>`).join('')}<h3>設計理念</h3>${p.concept.map(t=>`<p>${t}</p>`).join('')}</div></div></div>
 
       <section class="psx">
-        ${sec('Information Architecture','資訊架構',p.ia.rule)}
+        ${sec('Information Architecture','資訊架構','')}
         <div class="pbody"><div class="in2 ia2">
-          <div class="ileg">${Object.entries(AUD).filter(([k])=>aus.has(k)).map(([k,v])=>`<span class="ac ${k}">${v}</span>`).join('')}<span class="lbl">標示每個主選單主要服務的對象</span></div>
+          <div class="ileg">${Object.entries(AUD).filter(([k])=>aus.has(k)).map(([k,v])=>`<span class="au ${k}">${v}</span>`).join('')}<span class="lbl">標示每個主選單主要服務的對象</span></div>
           <div class="itree" style="--n:${p.sitemap.length}">
             <div class="iroot"><b>首頁</b><small>${p.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</small></div>
-            <div class="ibus">${p.sitemap.map(nd=>`<div class="inode"><div class="ib"><b>${nd[0]}</b><span class="tg">${nd[1].split('').map(a=>`<i class="ac ${a}">${AUD[a]}</i>`).join('')}</span></div>${iKids(nd[2])}</div>`).join('')}</div>
+            <div class="ibus">${p.sitemap.map(nd=>`<div class="inode"><div class="ib"><b>${nd[0]}</b><span class="tg">${nd[1].split('').map(a=>`<i class="au ${a}">${AUD[a]}</i>`).join('')}</span></div>${iKids(nd[2])}</div>`).join('')}</div>
           </div>
           <div class="iasub">
             <div class="iabf"><p class="lbl">Before → After　改版前後</p>
-              ${p.ia.old?`<div class="iold"><span class="lbl">舊站主選單</span><ul>${p.ia.old.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:`<p class="inote">${p.ia.oldNote}</p>`}
+              ${p.ia.old?'':`<p class="inote">${p.ia.oldNote}</p>`}
               <ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
             <div class="iapath"><p class="lbl">Key paths　關鍵路徑</p>
-              <ul>${p.ia.tasks.map(t=>`<li><span class="ac ${t[0]}">${AUD[t[0]]}</span><div><b>${t[1]}</b><p class="pth"><span>首頁</span>${t.slice(2).map(x=>`<i></i><span>${x}</span>`).join('')}</p></div><em>${t.length-2}<small>${t.length-2>1?'clicks':'click'}</small></em></li>`).join('')}</ul></div>
+              <ul>${p.ia.tasks.map(t=>`<li><span class="au ${t[0]}">${AUD[t[0]]}</span><div><b>${t[1]}</b><p class="pth"><span>首頁</span>${t.slice(2).map(x=>`<i></i><span>${x}</span>`).join('')}</p></div><em>${t.length-2}<small>${t.length-2>1?'clicks':'click'}</small></em></li>`).join('')}</ul></div>
           </div>
         </div></div>
       </section>
@@ -1735,6 +1741,14 @@ html,body{overflow-x:clip}
     $('#pclose').onclick=()=>{ location.hash = lastView==='home'?'home':lastView; };
     { const ws=[...post.querySelectorAll('.pw')]; const LB=ws.map(w=>[w.dataset.id,w.querySelector('img').alt]);
       ws.forEach((w,i)=>w.onclick=()=>lbOpen(LB,i)); }
+    /* stat counters: numbers count up when the block scrolls into view */
+    { const vs=[...post.querySelectorAll('.st2 .v')];
+      vs.forEach(v=>{ const t=v.firstChild; if(t&&t.nodeType===3){ v.dataset.to=t.nodeValue; t.nodeValue=t.nodeValue.replace(/\d+/g,'0'); } });
+      const run=v=>{ const tgt=v.dataset.to, t=v.firstChild, t0=performance.now(), D=1400;
+        const step=now=>{ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(2,-10*k); t.nodeValue=tgt.replace(/\d+/g,m=>String(Math.round(+m*(k>=1?1:e)))); if(k<1) requestAnimationFrame(step); };
+        requestAnimationFrame(step); };
+      const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io.unobserve(en.target); en.target.querySelectorAll('.v').forEach((v,i)=>setTimeout(()=>run(v),i*120)); } }),{root:post,threshold:.35});
+      const box=post.querySelector('.st2'); if(box) io.observe(box); }
     /* RWD viewer: desktop & mobile switch independently; hover = slow scroll through the page */
     { const lists={d:[['首頁',p.home],...p.pages.map(x=>[x[0],x[1]])].map(x=>[x[0],D(x[1],1600)]),
                    m:p.mob.map((n,k)=>[n,`images/${p.key}/m${k+1}-full.webp`])};
@@ -1811,7 +1825,7 @@ html,body{overflow-x:clip}
           <span class="ys"><span class="yn">${pad(Y.items.length)} works</span><span class="ynm">${names.join('、')}</span></span><i class="yi"></i></button>
         <div class="yb"><div class="ybi"><ul class="yl">${Y.items.map(it=>{ const p=it.k&&W(it.k);
           const nm=p?p.zh:it.n, url=p?p.url:it.url, ims=p?PIM(p):(it.im||[]), sub=p||!it.cl?it.type:`${it.type}<span>${it.cl}</span>`;
-          return `<li${ims.length?` data-ims="${ims.join('|')}"`:''}>${p?`<a class="yw" href="#work-${p.key}">`:'<div class="yw">'}${ims.length?`<span class="ymt"><img src="${ims[0]}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="ynm2"><b>${nm}</b><small>${sub}</small></span><span class="yro">${it.role}</span>${p?'</a>':'</div>'}${url?`<a class="ylk" href="${url}" target="_blank" rel="noopener"><span>看網站</span>${ext}</a>`:'<span class="ylk off"></span>'}</li>`; }).join('')}</ul></div></div></div>`; }).join('');
+          return `<li${ims.length?` data-ims="${ims.join('|')}"`:''}>${p?`<a class="yw" href="#work-${p.key}">`:url?`<a class="yw" href="${url}" target="_blank" rel="noopener">`:'<div class="yw">'}${ims.length?`<span class="ymt"><img src="${ims[0]}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="ynm2"><b><span class="roll"><span>${nm}</span><span aria-hidden="true">${nm}</span></span></b><small>${sub}</small></span><span class="yro">${it.role}</span>${p||url?'</a>':'</div>'}${url?`<a class="ylk" href="${url}" target="_blank" rel="noopener"><span>看網站</span>${ext}</a>`:'<span class="ylk off"></span>'}</li>`; }).join('')}</ul></div></div></div>`; }).join('');
     box.querySelectorAll('.yh').forEach(h=>h.onclick=()=>{ const y=h.parentNode, o=!y.classList.contains('open'); y.classList.toggle('open',o); h.setAttribute('aria-expanded',o); });
     // hover preview that follows the cursor
     const pv=document.createElement('div'); pv.className='ypv'; pv.innerHTML='<img alt=""><img alt=""><span class="ydots"></span>'; document.body.appendChild(pv);
