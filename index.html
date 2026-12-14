@@ -1230,8 +1230,8 @@ a.yw:hover .ynm2 b{transform:none!important}
 .iasub.one .iapath{grid-column:2}
 @media (max-width:768px){.iasub.one .iapath{grid-column:1}}
 
-/* ===== hello：十字線畫完後，在橫線上方置中打字 ===== */
-.frame .hello{--ly:50svh;position:absolute;z-index:3;left:50%;top:var(--ly);transform:translate(-50%,calc(-100% - 1.1rem));margin:0;text-align:center;white-space:nowrap;color:var(--white);font-size:clamp(1.5rem,2.5vw,2.625rem);font-weight:400;line-height:1.25;letter-spacing:.03em;pointer-events:none}
+/* ===== hello：十字線畫完後，在畫面正中央打字 ===== */
+.frame .hello{--ly:50svh;position:absolute;z-index:3;left:50%;top:var(--ly);transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap;color:var(--white);font-size:clamp(1.5rem,2.5vw,2.625rem);font-weight:400;line-height:1.25;letter-spacing:.03em;pointer-events:none}
 .frame .hello .ln{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0 .1em}
 .frame .hello .ln>span{display:inline-block;transition:transform .8s var(--expo)}
 .frame .hello .hi{color:var(--ink3)}
@@ -1241,7 +1241,7 @@ a.yw:hover .ynm2 b{transform:none!important}
 .frame .hello .caret{display:inline-block;width:1.5px;height:.9em;margin-left:.1em;vertical-align:-.08em;background:currentColor;animation:hcaret 1.05s ease-in-out infinite}
 .frame .hello.typing .caret{animation:none}
 @keyframes hcaret{0%,40%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
-.frame .hello-sub{position:absolute;z-index:3;left:50%;top:calc(var(--ly) + 1.1rem);transform:translate(-50%,.4rem);margin:0;padding:0 .5em;background:var(--bg1);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;opacity:0;transition:opacity .6s ease,transform .8s var(--expo);pointer-events:none}
+.frame .hello-sub{position:absolute;z-index:3;left:50%;top:calc(var(--ly) + clamp(2.25rem,3.4vw,3.5rem));transform:translate(-50%,.4rem);margin:0;padding:0 .5em;background:var(--bg1);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;opacity:0;transition:opacity .6s ease,transform .8s var(--expo);pointer-events:none}
 body.hello-sub .frame .hello-sub{opacity:1;transform:translate(-50%,0)}
 body.hello-out .frame .hello .ln>span{transform:translateY(-110%)}
 body.hello-out .frame .hello .ln+.ln>span{transition-delay:.05s}
@@ -1252,7 +1252,7 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
 @media (max-width:768px){
   .frame .hello{font-size:1.5rem;line-height:1.35}
   .frame .hello .ln{display:block}
-  .frame .hello-sub{font-size:.6875rem;letter-spacing:.2em}
+  .frame .hello-sub{font-size:.6875rem;letter-spacing:.2em;top:calc(var(--ly) + 3.5rem)}
 }
 .copy .hi2{opacity:.6}
 </style>
