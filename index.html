@@ -1255,6 +1255,25 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
   .frame .hello-sub{font-size:.6875rem;letter-spacing:.2em;top:calc(var(--ly) + 3.5rem)}
 }
 .copy .hi2{opacity:.6}
+
+/* ===== About：合併後的 Profile（資訊列 + 行動按鈕） ===== */
+#a-profile .pinfo2{justify-content:flex-start}
+#a-profile .olist{margin-top:.5rem}
+#a-profile .cta{margin-top:1.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+@media (min-width:768px){ #a-profile .pl{position:sticky;top:calc(var(--hh) + 2rem);align-self:start} #a-profile .aph2{margin:0} }
+#a-profile .cta-t{font-size:1.25rem;font-weight:500}
+#a-profile .cta-d{margin-top:.75rem;font-size:.875rem;line-height:1.9;color:var(--ink2)}
+#a-profile .cta-b{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+#a-profile .btn{display:inline-flex;align-items:center;gap:.6rem;height:3rem;padding:0 1.5rem;border:1px solid var(--white);font-size:.875rem;transition:background-color var(--dm),color var(--dm)}
+#a-profile .btn:hover{background:var(--white);color:var(--bg1)}
+#a-profile .btn-p{background:var(--white);color:var(--bg1)}
+#a-profile .btn-p:hover{background:transparent;color:var(--white)}
+#a-profile .btn svg{width:.75rem;height:.75rem}
+@media (max-width:767px){ #a-profile .cta-b{flex-direction:column} #a-profile .btn{justify-content:center} }
+/* 觸控裝置：RWD 檢視器自動播放，不用再提示 hover / tap */
+@media not all and (hover:hover) and (pointer:fine){ .scr3::after{display:none} .scr3{cursor:default} }
+.ymt img{transition:opacity .35s ease}
+.ymt img.sw{opacity:0}
 </style>
 </head>
 <body data-view="home" class="intro lock hello">
@@ -1340,10 +1359,8 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
         <h1 class="sect"><span class="m"><span>About Brian</span></span></h1>
         <ul class="anav">
           <li><a class="ul" href="#about" data-jump="a-service">Service</a></li>
-          <li><a class="ul" href="#about" data-jump="a-profile">Profile</a></li>
           <li><a class="ul" href="#about" data-jump="a-years">Works</a></li>
-          <li><a class="ul" href="#about" data-jump="a-career">Career</a></li>
-          <li><a class="ul" href="#about" data-jump="a-outline">Outline</a></li>
+          <li><a class="ul" href="#about" data-jump="a-profile">Profile</a></li>
         </ul>
       </div>
       <div class="adesc rv">
@@ -1355,7 +1372,6 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
         </div>
       </div>
     </div>
-    <div class="abg abv" id="abg1"><video muted playsinline loop preload="none" poster="videos/angle-sharp.jpg" src="videos/angle-sharp.mp4"></video></div>
 
     <section class="asec" id="a-service">
       <div class="ag">
@@ -1370,57 +1386,46 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
 
 
 
+
+
+
+    <section class="asec" id="a-years">
+      <div class="ag">
+        <div class="rv"><h2 class="sect"><span class="m"><span>Works by Year</span></span></h2><p class="lbl" style="margin-top:.75rem">年度代表作品 — 從平面走到網頁</p></div>
+        <p class="yrintro fade">從平面、互動遊戲到企業官網，依年份整理各階段的代表作品。點開年份查看，作品畫面會輪播預覽。</p>
+      </div>
+      <div class="yrs fade" id="yrs"></div>
+    </section>
+
     <section class="asec" id="a-profile">
       <div class="ag pro2">
-        <div class="pl"><h2 class="sect rv"><span class="m"><span>Profile</span></span></h2><figure class="aph aph2 fade"><img src="images/brand/portrait-sm.webp" srcset="images/brand/portrait-sm.webp 700w, images/brand/portrait.webp 1200w" sizes="(max-width:768px) 84vw, 30vw" alt="Brian" loading="lazy" decoding="async"></figure></div>
+        <div class="pl"><h2 class="sect rv"><span class="m"><span>Profile</span></span></h2><figure class="aph aph2 fade"><img src="images/brand/portrait-sm.webp" srcset="images/brand/portrait-sm.webp 700w, images/brand/portrait.webp 1200w" sizes="(max-width:768px) 84vw, 30vw" alt="Brian Kuo 插畫肖像" loading="lazy" decoding="async"></figure></div>
         <div class="pinfo2">
           <div class="stats fade">
-            <div><b data-count="8">0</b><span class="lbl">Corporate websites</span></div>
-            <div><b data-count="4">0</b><span class="lbl">Solo, design to build</span></div>
-            <div><b data-count="4">0<sup>yrs</sup></b><span class="lbl">Design experience</span></div>
+            <div><b data-count="8">8</b><span class="lbl">Corporate websites</span></div>
+            <div><b data-count="4">4</b><span class="lbl">Solo, design to build</span></div>
+            <div><b data-count="4">4<sup>yrs</sup></b><span class="lbl">Design experience</span></div>
           </div>
           <ul class="mem fade">
             <li><div><h3>振作雲科技</h3><p>Web Designer — 資訊架構 / 視覺設計 / 前端建置</p></div><span class="y">2025 — Now</span></li>
             <li><div><h3>自由接案</h3><p>Freelance — 網頁與視覺設計</p></div><span class="y">2024 — 2025</span></li>
             <li><div><h3>茁思科技</h3><p>Graphic Designer — 平面 / 展覽 / 網頁介面</p></div><span class="y">2022 — 2024</span></li>
           </ul>
+          <dl class="olist fade">
+            <div><dt>Based in</dt><dd>Taipei, Taiwan</dd></div>
+            <div><dt>Industries</dt><dd>製造、營造、室內設計、石化貿易、上市櫃公司</dd></div>
+            <div><dt>Tools</dt><dd>Figma / Photoshop / Illustrator / WordPress / Elementor Pro / HTML・CSS・JavaScript</dd></div>
+          </dl>
+          <div class="cta fade">
+            <p class="cta-t">Open to new opportunities</p>
+            <p class="cta-d">正在尋找下一個能深入參與資訊架構與介面設計的位置，也歡迎企業官網的設計／建置合作。</p>
+            <div class="cta-b">
+              <a class="btn btn-p" href="resume.pdf" download="Brian-Kuo-Resume.pdf">下載履歷 PDF<svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M6 1v9M2 6l4 4 4-4M1 11.5h10"/></svg></a>
+              <a class="btn" href="https://pda.104.com.tw/profile/share/eWj6CHsbM4Yqv421vqiNE462f9yHclEP" target="_blank" rel="noopener">104 履歷</a>
+              <a class="btn" href="mailto:briankuo880331@gmail.com">寄信給我</a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-
-    <section class="asec" id="a-years">
-      <div class="ag">
-        <div class="rv"><h2 class="sect"><span class="m"><span>Works by Year</span></span></h2><p class="lbl" style="margin-top:.75rem">年度代表作品 — 從平面走到網頁</p></div>
-        <p class="yrintro fade">從平面、互動遊戲到企業官網，依年份整理各階段的代表作品。點開年份查看，滑過作品會輪播畫面。</p>
-      </div>
-      <div class="yrs fade" id="yrs"></div>
-    </section>
-
-    <div class="abg abv" id="abg2"><video muted playsinline loop preload="none" poster="videos/fusheng-sharp.jpg" src="videos/fusheng-sharp.mp4"></video></div>
-
-    <section class="asec" id="a-career">
-      <div class="ag">
-        <div class="rv"><h2 class="sect"><span class="m"><span>Career</span></span></h2><p class="lbl" style="margin-top:.75rem">合作與工作機會</p></div>
-        <a class="career fade" href="#contact">
-          <h3>Open to new opportunities<svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M1 11L11 1M3 1h8v8"/></svg></h3>
-          <p>正在尋找下一個能深入參與資訊架構與介面設計的位置，也歡迎企業官網的設計／建置合作。</p>
-          <p class="tags"><span>Web Design</span><span>UI Design</span><span>WordPress</span></p>
-        </a>
-      </div>
-    </section>
-
-    <section class="asec" id="a-outline">
-      <div class="ag">
-        <h2 class="sect rv"><span class="m"><span>Outline</span></span></h2>
-        <dl class="olist fade">
-          <div><dt>Name</dt><dd>Brian Kuo</dd></div>
-          <div><dt>Role</dt><dd>Web Designer</dd></div>
-          <div><dt>Based in</dt><dd>Taipei, Taiwan</dd></div>
-          <div><dt>Industries</dt><dd>製造、營造、室內設計、石化貿易、上市櫃公司</dd></div>
-          <div><dt>Tools</dt><dd>Figma / Photoshop / Illustrator / WordPress / Elementor Pro / HTML・CSS・JavaScript</dd></div>
-          <div><dt>Contact</dt><dd><a class="ul" href="mailto:briankuo880331@gmail.com">briankuo880331@gmail.com</a></dd></div>
-        </dl>
       </div>
     </section>
     <footer class="foot"><span>©2026 Brian Kuo</span><nav><a class="ul" href="#works">Works</a><a class="ul" href="#contact">Contact</a></nav></footer>
@@ -1783,13 +1788,20 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
         const L=lists[dv.dataset.kind], im=dv.querySelector('img'), fr=dv.querySelector('.scr3'); let k=0;
         const reset=(t)=>{ im.style.transition=`transform ${t}s cubic-bezier(.3,0,.2,1)`; im.style.transform='translateY(0)'; dv.classList.remove('on'); };
         const pan=()=>{ const d=im.offsetHeight-fr.clientHeight; if(d<=0) return; im.style.transition=`transform ${Math.max(4,d/90)}s linear`; im.style.transform=`translateY(${-d}px)`; dv.classList.add('on'); };
-        const show=i=>{ k=(i+L.length)%L.length; reset(0); im.src=L[k][1]; im.alt=L[k][0];
+        const show=i=>{ k=(i+L.length)%L.length; reset(0); im.src=L[k][1]; im.alt=`${p.zh} ${L[k][0]}（${dv.dataset.kind==='d'?'桌機':'手機'}版）`;
           dv.querySelector('.nm').textContent=L[k][0]; dv.querySelector('.ct').textContent=`${pad(k+1)} / ${pad(L.length)}`;
           const nx=L[(k+1)%L.length][1]; const pre=new Image(); pre.decoding='async'; setTimeout(()=>pre.src=nx,600); };
         show(0);
         dv.querySelector('.pv').onclick=()=>show(k-1); dv.querySelector('.nx').onclick=()=>show(k+1);
         fr.addEventListener('mouseenter',pan); fr.addEventListener('mouseleave',()=>reset(.9));
-        fr.addEventListener('click',()=>{ if(matchMedia('(hover:hover)').matches) return; dv.classList.contains('on')?reset(.9):pan(); });
+        // 觸控裝置：進入畫面自動往下捲 → 停一下 → 換下一頁，離開畫面就暫停
+        if(!matchMedia('(hover:hover) and (pointer:fine)').matches){ let auto=0, seen=false;
+          const cycle=()=>{ clearTimeout(auto); if(!seen) return; pan(); const d=Math.max(0,im.offsetHeight-fr.clientHeight); const dur=d>0?Math.max(4,d/90)*1000:1500;
+            auto=setTimeout(()=>{ show(k+1); auto=setTimeout(cycle,700); },dur+1200); };
+          new IntersectionObserver(es=>es.forEach(e=>{ seen=e.isIntersecting; if(seen){ if(im.complete) cycle(); else im.addEventListener('load',cycle,{once:true}); } else { clearTimeout(auto); reset(0); } }),{root:post,threshold:.5}).observe(fr);
+          dv.querySelector('.pv').addEventListener('click',()=>{ clearTimeout(auto); auto=setTimeout(cycle,700); });
+          dv.querySelector('.nx').addEventListener('click',()=>{ clearTimeout(auto); auto=setTimeout(cycle,700); });
+        }
         im.addEventListener('error',()=>{ if(dv.dataset.kind==='m') dv.classList.add('missing'); });
       }); }
     watchPx(post);
@@ -1852,10 +1864,10 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
           <span class="ys"><span class="yn">${pad(Y.items.length)} works</span><span class="ynm">${names.join('、')}</span></span><i class="yi"></i></button>
         <div class="yb"><div class="ybi"><ul class="yl">${Y.items.map(it=>{ const p=it.k&&W(it.k);
           const nm=p?p.zh:it.n, url=p?p.url:it.url, ims=p?PIM(p):(it.im||[]), sub=p||!it.cl?it.type:`${it.type}<span>${it.cl}</span>`;
-          return `<li${ims.length?` data-ims="${ims.join('|')}"`:''}>${p?`<a class="yw" href="#work-${p.key}">`:url?`<a class="yw" href="${url}" target="_blank" rel="noopener">`:'<div class="yw">'}${ims.length?`<span class="ymt"><img src="${ims[0]}" alt="" loading="lazy" decoding="async"></span>`:''}<span class="ynm2"><b><span class="roll"><span>${nm}</span><span aria-hidden="true">${nm}</span></span></b><small>${sub}</small></span><span class="yro">${it.role}</span>${p||url?'</a>':'</div>'}${url?`<a class="ylk" href="${url}" target="_blank" rel="noopener"><span>看網站</span>${ext}</a>`:'<span class="ylk off"></span>'}</li>`; }).join('')}</ul></div></div></div>`; }).join('');
+          return `<li${ims.length?` data-ims="${ims.join('|')}"`:''}>${p?`<a class="yw" href="#work-${p.key}">`:url?`<a class="yw" href="${url}" target="_blank" rel="noopener">`:'<div class="yw">'}${ims.length?`<span class="ymt"><img src="${ims[0]}" alt="${nm} 作品畫面" loading="lazy" decoding="async"></span>`:''}<span class="ynm2"><b><span class="roll"><span>${nm}</span><span aria-hidden="true">${nm}</span></span></b><small>${sub}</small></span><span class="yro">${it.role}</span>${p||url?'</a>':'</div>'}${url?`<a class="ylk" href="${url}" target="_blank" rel="noopener"><span>看網站</span>${ext}</a>`:'<span class="ylk off"></span>'}</li>`; }).join('')}</ul></div></div></div>`; }).join('');
     box.querySelectorAll('.yh').forEach(h=>h.onclick=()=>{ const y=h.parentNode, o=!y.classList.contains('open'); y.classList.toggle('open',o); h.setAttribute('aria-expanded',o); });
     // hover preview that follows the cursor
-    const pv=document.createElement('div'); pv.className='ypv'; pv.innerHTML='<img alt=""><img alt=""><span class="ydots"></span>'; document.body.appendChild(pv);
+    const pv=document.createElement('div'); pv.className='ypv'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img alt=""><img alt=""><span class="ydots"></span>'; document.body.appendChild(pv);
     const [ia,ib]=pv.querySelectorAll('img'), dots=pv.querySelector('.ydots'); let tx=0,ty=0,cx=0,cy=0,raf=0,tm=0,cur=null,k=0,front=ia;
     const loop=()=>{ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18; pv.style.transform=`translate(${cx}px,${cy}px)`; raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(loop):0; };
     const fine=matchMedia('(hover:hover) and (pointer:fine)');
@@ -1870,6 +1882,13 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
         if(L.length>1) tm=setInterval(()=>showK(L,(k+1)%L.length),1300); });
       li.addEventListener('mouseleave',stop); });
     addEventListener('hashchange',stop); addEventListener('scroll',()=>{ if(cur) stop(); },{passive:true,capture:true});
+    // 觸控裝置：看得到的縮圖自動輪播
+    if(!fine.matches){ const vis=new Set();
+      const io2=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{threshold:.6});
+      box.querySelectorAll('li[data-ims] .ymt img').forEach(im=>{ const L=im.closest('li').dataset.ims.split('|'); if(L.length<2) return; im.dataset.k=0; io2.observe(im); });
+      setInterval(()=>{ if(B.dataset.view!=='about') return; vis.forEach(im=>{ if(!im.closest('.yr.open')) return; const L=im.closest('li').dataset.ims.split('|'); const n=(+im.dataset.k+1)%L.length;
+        im.classList.add('sw'); setTimeout(()=>{ im.onload=()=>im.classList.remove('sw'); im.src=L[n]; im.dataset.k=n; },350); }); },2200);
+    }
   }
   // lazy bg images in about
   $$('img[data-src]').forEach(i=>i.src=D(i.dataset.src,1400));
