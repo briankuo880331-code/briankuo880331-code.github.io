@@ -1230,29 +1230,36 @@ a.yw:hover .ynm2 b{transform:none!important}
 .iasub.one .iapath{grid-column:2}
 @media (max-width:768px){.iasub.one .iapath{grid-column:1}}
 
-/* ===== hello：十字線畫完後的打字招呼 ===== */
-.frame .hello{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;margin:0;color:var(--white);font-size:clamp(1.75rem,3vw,3rem);font-weight:500;line-height:1.3;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
-.frame .hello .ln{display:block;overflow:hidden;padding-bottom:.08em}
-.frame .hello .ln+.ln{margin-top:.15em}
-.frame .hello .ln>span{display:inline-block;transition:transform .7s var(--expo)}
-.frame .hello .hi{color:var(--ink2)}
-.frame .hello .c{visibility:hidden}
-.frame .hello .c.on{visibility:visible}
-.frame .hello .caret{display:inline-block;width:2px;height:.95em;margin-left:.08em;vertical-align:-.1em;background:currentColor;animation:hcaret 1s steps(1) infinite}
+/* ===== hello：十字線畫完後，在橫線上方置中打字 ===== */
+.frame .hello{--ly:50svh;position:absolute;z-index:3;left:50%;top:var(--ly);transform:translate(-50%,calc(-100% - 1.1rem));margin:0;text-align:center;white-space:nowrap;color:var(--white);font-size:clamp(1.5rem,2.5vw,2.625rem);font-weight:400;line-height:1.25;letter-spacing:.03em;pointer-events:none}
+.frame .hello .ln{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em 0 .1em}
+.frame .hello .ln>span{display:inline-block;transition:transform .8s var(--expo)}
+.frame .hello .hi{color:var(--ink3)}
+.frame .hello .nm{font-weight:600}
+.frame .hello .c{opacity:0;transform:translateY(.12em);transition:opacity .18s ease-out,transform .3s var(--expo)}
+.frame .hello .c.on{opacity:1;transform:none;background:var(--bg1)}
+.frame .hello .caret{display:inline-block;width:1.5px;height:.9em;margin-left:.1em;vertical-align:-.08em;background:currentColor;animation:hcaret 1.05s ease-in-out infinite}
 .frame .hello.typing .caret{animation:none}
-@keyframes hcaret{50%{opacity:0}}
-body.hello-out .frame .hello .ln>span{transform:translateY(-105%)}
-body.hello-out .frame .hello .ln:nth-child(2)>span{transition-delay:.06s}
-body:not(.intro) .frame .hello{display:none}
+@keyframes hcaret{0%,40%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
+.frame .hello-sub{position:absolute;z-index:3;left:50%;top:calc(var(--ly) + 1.1rem);transform:translate(-50%,.4rem);margin:0;padding:0 .5em;background:var(--bg1);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);white-space:nowrap;opacity:0;transition:opacity .6s ease,transform .8s var(--expo);pointer-events:none}
+body.hello-sub .frame .hello-sub{opacity:1;transform:translate(-50%,0)}
+body.hello-out .frame .hello .ln>span{transform:translateY(-110%)}
+body.hello-out .frame .hello .ln+.ln>span{transition-delay:.05s}
+body.hello-out .frame .hello .caret{opacity:0;animation:none}
+body.hello-out .frame .hello-sub{opacity:0;transform:translate(-50%,-.3rem);transition-duration:.4s}
+body:not(.intro) .frame .hello,body:not(.intro) .frame .hello-sub{display:none}
 body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
-.frame .hello .c.on{background:var(--bg1)}
-@media (max-width:768px){ .frame .hello{font-size:1.625rem} }
+@media (max-width:768px){
+  .frame .hello{font-size:1.5rem;line-height:1.35}
+  .frame .hello .ln{display:block}
+  .frame .hello-sub{font-size:.6875rem;letter-spacing:.2em}
+}
 .copy .hi2{opacity:.6}
 </style>
 </head>
 <body data-view="home" class="intro lock hello">
 
-<div class="frame" id="frame" aria-hidden="true"><i class="fT"></i><i class="fR"></i><i class="fB"></i><i class="fL"></i><i class="gV g1"></i><i class="gV g2"></i><i class="gH g1"></i><i class="gH g2"></i><span class="freg"></span><p class="hello"><span class="ln"><span><span class="hi">Hi，</span>我是 Brian，</span></span><span class="ln"><span>一名網頁設計師。</span></span></p><b class="mT"></b><b class="mR"></b><b class="mB"></b><b class="mL"></b></div>
+<div class="frame" id="frame" aria-hidden="true"><i class="fT"></i><i class="fR"></i><i class="fB"></i><i class="fL"></i><i class="gV g1"></i><i class="gV g2"></i><i class="gH g1"></i><i class="gH g2"></i><span class="freg"></span><p class="hello"><span class="ln"><span><span class="hi">Hi，</span>我是 <span class="nm">Brian</span>，</span></span><span class="ln"><span>一名網頁設計師。</span></span></p><p class="hello-sub">Web Designer — Taipei</p><b class="mT"></b><b class="mR"></b><b class="mB"></b><b class="mL"></b></div>
 
 <header>
   <div class="top">
@@ -1906,26 +1913,31 @@ body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
   /* 招呼：同一個分頁只播一次，減少動態偏好時略過 */
   /* 招呼打字：同一個分頁只播一次，減少動態偏好時略過 */
   let HELLO=0;
-  const hello=document.querySelector('.frame .hello');
+  const hello=document.querySelector('.frame .hello'), helloSub=document.querySelector('.frame .hello-sub');
   let helloOn=false;
   try{ helloOn = !!hello && !reduce && B.dataset.view==='home' && !sessionStorage.getItem('hello'); sessionStorage.setItem('hello','1'); }catch(_){}
   if(helloOn){
-    // 把每個字包成 .c（保留 .hi 的灰色）
+    // 對齊開場十字的橫線
+    const fT=document.querySelector('.frame .fT'), ly=fT?fT.getBoundingClientRect().top:innerHeight/2;
+    hello.style.setProperty('--ly',ly+'px'); helloSub.style.setProperty('--ly',ly+'px');
+    // 把每個字包成 .c（保留 .hi、.nm 的樣式）
     const wrap=n=>{ [...n.childNodes].forEach(k=>{ if(k.nodeType===3){ const f=document.createDocumentFragment(); [...k.textContent].forEach(ch=>{ const s=document.createElement('span'); s.className='c'; s.textContent=ch; f.appendChild(s); }); k.replaceWith(f); } else wrap(k); }); };
     wrap(hello);
     const chs=[...hello.querySelectorAll('.c')];
     const caret=document.createElement('span'); caret.className='caret';
-    const START=900, SPEED=70, PAUSE=260, HOLD=700, OUT=500;   // 速度可在這裡調
+    const START=950, SPEED=62, PAUSE=300, HOLD=900, OUT=550;   // 速度可在這裡調
     let t=START;
-    const times=chs.map(c=>{ const at=t; t+=SPEED+(/[，。,]/.test(c.textContent)?PAUSE:0); return at; });
-    setTimeout(()=>{ hello.classList.add('typing'); chs[0].before(caret); },START-150);
+    const times=chs.map(c=>{ const at=t, ch=c.textContent;
+      t+= /[，。]/.test(ch) ? SPEED+PAUSE : /[A-Za-z ]/.test(ch) ? SPEED*.7 : SPEED*(.8+Math.random()*.45);   // 英文打得快、中文有一點快慢
+      return Math.round(at); });
+    setTimeout(()=>{ hello.classList.add('typing'); chs[0].before(caret); },START-250);
     chs.forEach((c,i)=>setTimeout(()=>{ c.classList.add('on'); c.after(caret); },times[i]));
-    setTimeout(()=>hello.classList.remove('typing'),t);
-    HELLO=t+HOLD+OUT-START;
+    setTimeout(()=>{ hello.classList.remove('typing'); B.classList.add('hello-sub'); },t);
+    HELLO=Math.round(t+HOLD+OUT-START);
     B.style.setProperty('--hello',HELLO+'ms');
     setTimeout(()=>B.classList.add('hello-out'),t+HOLD);
   } else B.classList.remove('hello');
-  setTimeout(()=>{ frame.classList.add('open'); B.classList.remove('intro','hello','hello-out'); if(B.dataset.view==='home') __px.pixelate(document.querySelector(`.shot[data-i="${idx}"] .win`),700); if(B.dataset.view!=='home'&&!post.classList.contains('open')) B.classList.remove('lock'); },reduce?0:1300+HELLO);
+  setTimeout(()=>{ frame.classList.add('open'); B.classList.remove('intro','hello','hello-sub','hello-out'); if(B.dataset.view==='home') __px.pixelate(document.querySelector(`.shot[data-i="${idx}"] .win`),700); if(B.dataset.view!=='home'&&!post.classList.contains('open')) B.classList.remove('lock'); },reduce?0:1300+HELLO);
 })();
 </script>
 </body>
