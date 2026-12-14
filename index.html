@@ -1229,11 +1229,30 @@ a.yw:hover .ynm2 b{transform:none!important}
 .st2 .v{font-variant-numeric:tabular-nums}
 .iasub.one .iapath{grid-column:2}
 @media (max-width:768px){.iasub.one .iapath{grid-column:1}}
+
+/* ===== hello：十字線畫完後的打字招呼 ===== */
+.frame .hello{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;margin:0;color:var(--white);font-size:clamp(1.75rem,3vw,3rem);font-weight:500;line-height:1.3;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
+.frame .hello .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.frame .hello .ln+.ln{margin-top:.15em}
+.frame .hello .ln>span{display:inline-block;transition:transform .7s var(--expo)}
+.frame .hello .hi{color:var(--ink2)}
+.frame .hello .c{visibility:hidden}
+.frame .hello .c.on{visibility:visible}
+.frame .hello .caret{display:inline-block;width:2px;height:.95em;margin-left:.08em;vertical-align:-.1em;background:currentColor;animation:hcaret 1s steps(1) infinite}
+.frame .hello.typing .caret{animation:none}
+@keyframes hcaret{50%{opacity:0}}
+body.hello-out .frame .hello .ln>span{transform:translateY(-105%)}
+body.hello-out .frame .hello .ln:nth-child(2)>span{transition-delay:.06s}
+body:not(.intro) .frame .hello{display:none}
+body.hello .frame .freg{animation-delay:calc(.75s + var(--hello,2.6s))}
+.frame .hello .c.on{background:var(--bg1)}
+@media (max-width:768px){ .frame .hello{font-size:1.625rem} }
+.copy .hi2{opacity:.6}
 </style>
 </head>
-<body data-view="home" class="intro lock">
+<body data-view="home" class="intro lock hello">
 
-<div class="frame" id="frame" aria-hidden="true"><i class="fT"></i><i class="fR"></i><i class="fB"></i><i class="fL"></i><i class="gV g1"></i><i class="gV g2"></i><i class="gH g1"></i><i class="gH g2"></i><span class="freg"></span><b class="mT"></b><b class="mR"></b><b class="mB"></b><b class="mL"></b></div>
+<div class="frame" id="frame" aria-hidden="true"><i class="fT"></i><i class="fR"></i><i class="fB"></i><i class="fL"></i><i class="gV g1"></i><i class="gV g2"></i><i class="gH g1"></i><i class="gH g2"></i><span class="freg"></span><p class="hello"><span class="ln"><span><span class="hi">Hi，</span>我是 Brian，</span></span><span class="ln"><span>一名網頁設計師。</span></span></p><b class="mT"></b><b class="mR"></b><b class="mB"></b><b class="mL"></b></div>
 
 <header>
   <div class="top">
@@ -1256,7 +1275,7 @@ a.yw:hover .ynm2 b{transform:none!important}
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><span class="in"><span>Menu</span><span>Close</span></span></button>
   </div>
   <div class="bot">
-    <p class="copy">©2026</p>
+    <p class="copy"><span class="hi2">Hi，</span>我是 Brian，一名網頁設計師</p>
     <div class="scr" aria-hidden="true"><span>Scroll</span><i></i></div>
   </div>
 </header>
@@ -1323,9 +1342,9 @@ a.yw:hover .ynm2 b{transform:none!important}
       <div class="adesc rv">
         <p class="dt"><span class="m"><span>清楚的網頁設計，</span></span><span class="m d1"><span>讓企業把話<span class="ac">說明白</span>。</span></span></p>
         <div class="db fade">
-          <p>企業官網往往要同時面對客戶、投資人與求職者。我擅長快速摸清一個陌生產業的邏輯，把龐雜、面向多種對象的資訊，整理成一眼讀懂的頁面。</p>
-          <p>色彩只用在需要被看見的地方，其餘交給留白與真實影像，讓內容本身成為主角；從資訊架構、視覺設計到前端建置，盡量讓設計稿與上線成品保持一致。</p>
-          <p>建置時會搭配 AI 產出程式碼，但每一段都經過我在桌機、平板與手機上實際測試，確認沒問題才上線。</p>
+          <p>一個企業官網，常常要同時說給客戶、投資人與求職者聽。我擅長在短時間內摸清陌生產業的邏輯，依「誰在看」重新整理龐雜的資訊，讓每個人都能一眼找到自己要的內容。</p>
+          <p>色彩只留給需要被看見的地方，其餘交給留白與真實影像，讓內容成為主角。從資訊架構、視覺設計到前端建置都由我經手，盡量讓上線成品與設計稿保持一致。</p>
+          <p>建置時我會用 AI 協助撰寫與除錯程式碼，每一段都在桌機、平板與手機上實測後才上線。交付時也會把全站的色彩與字體設定好，客戶之後能自己用 Elementor 更新內容，不必再回頭委託。</p>
         </div>
       </div>
     </div>
@@ -1695,9 +1714,10 @@ a.yw:hover .ynm2 b{transform:none!important}
             <li><span class="n">00</span><div><b>${p.solo?'獨立完成':'接手設計與建置'}</b><p>${p.roleNote}</p></div></li>
             <li><span class="n">01</span><div><b>資訊架構規劃</b><p>整理 ${p.sitemap.length} 個主選單、${total} 個頁面的層級與動線。</p></div></li>
             <li><span class="n">02</span><div><b>視覺設計</b><p>從品牌識別延伸色彩、字級與版面規則，完成 ${p.pages.length+1} 張頁面設計稿。</p></div></li>
-            <li><span class="n">03</span><div><b>前端建置</b><p>以 WordPress、Elementor Pro 建置，設定全站色彩與字體變數，方便客戶維護。</p></div></li>
+            <li><span class="n">03</span><div><b>前端建置</b><p>以 WordPress、Elementor Pro 建置，設定全站色彩與字體變數，讓每一頁的樣式保持一致。</p></div></li>
             <li><span class="n">04</span><div><b>RWD 響應式調校</b><p>針對桌機、平板、手機三種尺寸調整版面與字級。</p></div></li>
-            ${p.ai?`<li class="rai"><span class="n">05</span><div><b>AI 協作</b><p>${p.ai}</p></div></li>`:''}
+            <li><span class="n">05</span><div><b>交付與維護</b><p>${p.maint||'上線後由客戶自行用 Elementor 更新消息與頁面內容，日常維護不需要再回頭委託修改。'}</p></div></li>
+            ${p.ai?`<li class="rai"><span class="n">06</span><div><b>AI 協作</b><p>${p.ai}</p></div></li>`:''}
           </ul></div>
           <div class="st2">
             <div><span class="k">Pages　網站頁面</span><span class="v">${total}<small>頁</small></span><span class="d">含首頁與各層內頁</span></div>
@@ -1883,7 +1903,29 @@ a.yw:hover .ynm2 b{transform:none!important}
   /* ---------- intro ---------- */
   route();
   typeIn($('#title'),300);
-  setTimeout(()=>{ frame.classList.add('open'); B.classList.remove('intro'); if(B.dataset.view==='home') __px.pixelate(document.querySelector(`.shot[data-i="${idx}"] .win`),700); if(B.dataset.view!=='home'&&!post.classList.contains('open')) B.classList.remove('lock'); },reduce?0:1300);
+  /* 招呼：同一個分頁只播一次，減少動態偏好時略過 */
+  /* 招呼打字：同一個分頁只播一次，減少動態偏好時略過 */
+  let HELLO=0;
+  const hello=document.querySelector('.frame .hello');
+  let helloOn=false;
+  try{ helloOn = !!hello && !reduce && B.dataset.view==='home' && !sessionStorage.getItem('hello'); sessionStorage.setItem('hello','1'); }catch(_){}
+  if(helloOn){
+    // 把每個字包成 .c（保留 .hi 的灰色）
+    const wrap=n=>{ [...n.childNodes].forEach(k=>{ if(k.nodeType===3){ const f=document.createDocumentFragment(); [...k.textContent].forEach(ch=>{ const s=document.createElement('span'); s.className='c'; s.textContent=ch; f.appendChild(s); }); k.replaceWith(f); } else wrap(k); }); };
+    wrap(hello);
+    const chs=[...hello.querySelectorAll('.c')];
+    const caret=document.createElement('span'); caret.className='caret';
+    const START=900, SPEED=70, PAUSE=260, HOLD=700, OUT=500;   // 速度可在這裡調
+    let t=START;
+    const times=chs.map(c=>{ const at=t; t+=SPEED+(/[，。,]/.test(c.textContent)?PAUSE:0); return at; });
+    setTimeout(()=>{ hello.classList.add('typing'); chs[0].before(caret); },START-150);
+    chs.forEach((c,i)=>setTimeout(()=>{ c.classList.add('on'); c.after(caret); },times[i]));
+    setTimeout(()=>hello.classList.remove('typing'),t);
+    HELLO=t+HOLD+OUT-START;
+    B.style.setProperty('--hello',HELLO+'ms');
+    setTimeout(()=>B.classList.add('hello-out'),t+HOLD);
+  } else B.classList.remove('hello');
+  setTimeout(()=>{ frame.classList.add('open'); B.classList.remove('intro','hello','hello-out'); if(B.dataset.view==='home') __px.pixelate(document.querySelector(`.shot[data-i="${idx}"] .win`),700); if(B.dataset.view!=='home'&&!post.classList.contains('open')) B.classList.remove('lock'); },reduce?0:1300+HELLO);
 })();
 </script>
 </body>
