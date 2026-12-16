@@ -15,7 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --pad:5.625rem; --hh:4.375rem;
@@ -1324,6 +1326,27 @@ a.yw:hover .ynm2 b{transform:none!important}
   .plink:hover .pl{transform:translateX(1rem)}
   .plink:hover svg{transform:translateX(-1rem)}
 }
+
+/* v29 */
+.bfa .ichg li:nth-child(-n+2){border-top:0}
+@media (max-width:768px){.bfa .ichg li:nth-child(2){border-top:1px solid var(--border)}}
+
+/* v30 side nav */
+.pnav{display:none}
+@media (min-width:1201px){
+  .pnav{display:flex;flex-direction:column;position:fixed;left:calc(var(--pad)/2 - 1.1rem);top:50%;transform:translate(-.5rem,-50%);z-index:5;padding:.6rem .5rem;border:1px solid transparent;background:transparent;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--expo),background-color .3s,border-color .3s}
+  .pnav.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+  .pnav a{display:flex;align-items:center;gap:.75rem;height:1.35rem;color:var(--ink2)}
+  .pnav i{flex:none;display:block;width:.6rem;height:1px;background:var(--ink3);transition:width .5s var(--expo),background-color .3s}
+  .pnav a.cur i{width:1.2rem;background:var(--white)}
+  .pnav span{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:.75rem;opacity:0;transition:max-width .5s var(--expo),opacity .3s}
+  .pnav span b{font-weight:400;color:var(--ink3);margin-right:.5rem}
+  .pnav:hover{background:var(--bg1);border-color:var(--border)}
+  .pnav:hover span{max-width:14rem;opacity:1;padding-right:.5rem}
+  .pnav a.cur span{color:var(--white)}
+  .pnav a:hover i{width:1.2rem;background:var(--white)}
+  .pnav a:hover span{color:var(--white)}
+}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1865,17 +1888,29 @@ a.yw:hover .ynm2 b{transform:none!important}
       </section>`).join('')}
       <section class="pcredit"><div class="ci"><h2 class="sect">Credit<small>製作分工</small></h2>
         <ul class="cl">
-          <li><p class="cr">Information Architecture　資訊架構</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Visual Design　視覺設計</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Web Build (WordPress / Elementor)　網站建置</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Agency　執行公司</p><p class="cm">振作雲科技</p></li>
-          <li><p class="cr">Web Graphics &amp; Components　網頁素材與元件</p><p class="cm">Brian</p></li>
-          ${p.solo?'':'<li><p class="cr">Proposal &amp; Homepage　提案與首頁</p><p class="cm">振作雲科技 設計主管</p></li>'}
-          <li><p class="cr">Photography / Copy / Logo　攝影・文案・Logo</p><p class="cm">客戶提供</p></li>
-          <li style="grid-column:1/-1"><p class="cr">Tags　標籤</p><p class="cm" style="opacity:.75">${p.tags.map(t=>'#'+t).join('　')}</p></li>
+          <li><p class="cr">資訊架構</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">視覺設計</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">網站建置（WordPress / Elementor）</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">執行公司</p><p class="cm">振作雲科技</p></li>
+          <li><p class="cr">網頁素材與元件</p><p class="cm">Brian</p></li>
+          ${p.solo?'':'<li><p class="cr">提案與首頁</p><p class="cm">振作雲科技 設計主管</p></li>'}
+          <li><p class="cr">攝影・文案・Logo</p><p class="cm">客戶提供</p></li>
+          <li style="grid-column:1/-1"><p class="cr">標籤</p><p class="cm" style="opacity:.75">${p.tags.map(t=>'#'+t).join('　')}</p></li>
         </ul></div></section>
       <a class="pnext" data-tone="${n.tone}" href="#work-${n.key}">${vtag(n,'pv')}<div class="gpanel"><p class="lbl">Next — ${pad((i+1)%N+1)}</p><p class="nt"><span class="roll"><span>${n.zh}</span><span aria-hidden="true">${n.zh}</span></span>${arr}</p><p class="lbl" style="position:relative">${n.en}</p></div></a>`;
     post.scrollTop=0; post.classList.remove('vis');
+    { const hs=[...post.querySelectorAll('h2.sect')].filter(h=>!h.closest('.pnext'));
+      const nav=document.createElement('nav'); nav.className='pnav'; nav.setAttribute('aria-label','段落導覽');
+      nav.innerHTML=hs.map((h,k)=>{ const sm=h.querySelector('small'); const en=(h.childNodes[0].textContent||'').trim(); const zh=sm?sm.textContent.trim():''; return `<a href="#" data-k="${k}"><i></i><span><b>${pad(k+1)}</b>${zh||en}</span></a>`; }).join('');
+      post.appendChild(nav);
+      const items=[...nav.children];
+      items.forEach((it,k)=>it.addEventListener('click',e=>{ e.preventDefault(); const t=hs[k].closest('section,.pch,.pov')||hs[k]; post.scrollTo({top:t.getBoundingClientRect().top+post.scrollTop-70,behavior:'smooth'}); }));
+      let cur=-1; const upd=()=>{ const lim=innerHeight*.4; let a=-1; hs.forEach((h,k)=>{ if(h.getBoundingClientRect().top<lim) a=k; });
+        const first=hs[0]?hs[0].getBoundingClientRect().top:0, nx=post.querySelector('.pnext'); const end=nx?nx.getBoundingClientRect().top<innerHeight*.6:false;
+        nav.classList.toggle('on', first<innerHeight*.9 && !end);
+        if(a!==cur){ cur=a; items.forEach((it,k)=>it.classList.toggle('cur',k===a)); } };
+      if(post.__pnav) post.removeEventListener('scroll',post.__pnav);
+      post.__pnav=()=>requestAnimationFrame(upd); post.addEventListener('scroll',post.__pnav,{passive:true}); upd(); }
     { const pv=post.querySelector('.pnext video'); const vo=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const pr=pv.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else pv.pause(); })); vo.observe(pv); }
     if(!post.open) post.show();
     requestAnimationFrame(()=>{post.classList.add('open');setTimeout(()=>{post.classList.add('vis');pixelate(post.querySelector('.pcover .pi'),300);},250);});
