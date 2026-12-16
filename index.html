@@ -1368,6 +1368,22 @@ a.yw:hover .ynm2 b{transform:none!important}
   .povs .st2>div:nth-child(-n+2){border-bottom:1px solid var(--border)!important}
   .povs .st2>div:nth-child(odd){padding-left:0!important}
 }
+
+/* v34 quality layout */
+.povs .psi2{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"l u" "d u";column-gap:2rem;align-items:start;padding:3rem 0 2.5rem!important}
+.povs .psi2>.lbl{grid-area:l}
+.povs .psi2>.d{grid-area:d;align-self:end;margin:0;line-height:1.9}
+.povs .psi2 ul{grid-area:u;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:0}
+.povs .psi2 li{width:auto;align-items:center}
+.povs .psi2 svg,.povs .psi2 li b{width:9rem;height:9rem}
+.povs .psi2 li b{left:50%;transform:translateX(-50%);font-size:2.25rem}
+.povs .psi2 li span{margin-top:.25rem}
+@media (max-width:1000px){
+  .povs .psi2{grid-template-columns:1fr;grid-template-areas:"l" "u" "d";row-gap:1.75rem;padding:2.5rem 0 .5rem!important}
+  .povs .psi2 ul{gap:.75rem}
+  .povs .psi2 svg,.povs .psi2 li b{width:5.25rem;height:5.25rem}
+  .povs .psi2 li b{font-size:1.5rem}
+}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1463,7 +1479,7 @@ a.yw:hover .ynm2 b{transform:none!important}
       <div class="adesc rv">
         <p class="dt"><span class="m"><span>清楚的網頁設計，</span></span><span class="m d1"><span>讓企業把話<span class="ac">說明白</span>。</span></span></p>
         <div class="db fade">
-          <p>我負責企業網站從資訊架構、視覺設計到上線建置的完整過程，也在上線後持續維護與改版。企業官網要同時面對客戶、投資人與求職者，我擅長快速摸清陌生產業的邏輯，把龐雜的資訊整理成一眼讀懂的頁面。</p>
+          <p>我負責企業網站從頁面規劃、視覺設計到上線建置的完整過程，也在上線後持續維護與改版。企業官網要同時面對客戶、投資人與求職者，我擅長快速摸清陌生產業的邏輯，把龐雜的資訊整理成一眼讀懂的頁面。</p>
           <p>比起做出一個好看的頁面，我更在意網站能不能讓每種訪客快速找到需要的資訊，並在多個站點、多種語系之間維持一致的品牌與規則。</p>
           <p>建置時會搭配 AI 產出程式碼，但每一段都經過我在桌機、平板與手機上實際測試，確認沒問題才上線。</p>
         </div>
@@ -1495,7 +1511,7 @@ a.yw:hover .ynm2 b{transform:none!important}
           </div>
           <p class="pnote fade">作品集收錄其中從提案到建置獨立完成的 4 件，以及近期參與的大型改版。</p>
           <ul class="mem fade">
-            <li><div><h3>振作雲科技</h3><p>Web Designer — 資訊架構 / 視覺設計 / 前端建置</p></div><span class="y">2025 — Now</span></li>
+            <li><div><h3>振作雲科技</h3><p>Web Designer — 視覺設計 / 頁面規劃 / 前端建置</p></div><span class="y">2025 — Now</span></li>
             <li><div><h3>自由接案</h3><p>Freelance — 網頁與視覺設計</p></div><span class="y">2024 — 2025</span></li>
             <li><div><h3>茁思科技</h3><p>Graphic Designer — 平面 / 展覽 / 網頁介面</p></div><span class="y">2022 — 2024</span></li>
           </ul>
@@ -1586,7 +1602,7 @@ a.yw:hover .ynm2 b{transform:none!important}
   const P=[
     {key:'fusheng',
      roles:[['內頁視覺設計','延伸首頁的視覺規則，完成產業應用、服務與技術、投資人專區、ESG 等內頁設計。'],
-        ['內頁資訊架構','投資人專區整理為公司概況、財務資訊、公司治理、股東資訊四大類；ESG 拆成 6 個子頁。'],
+        ['內頁版面規劃','依 PM 與客戶確認的架構，把投資人專區四大類、ESG 6 個子頁落實成清楚的頁面版面。'],
         ['網頁素材與元件','頁面中的圖像素材、圖示、數據卡片等元件設計。'],
         ['內頁建置與 RWD','以 WordPress、Elementor Pro 建置全部內頁，並調校桌機、平板、手機的版面。']],
      dd:[['把首頁的規則延伸到所有內頁','首頁與提案方向由主管完成，我接手後沿用品牌紅與中性色的用色規則，建立內頁共用的標題、卡片、表格與數據區塊樣式，讓十幾個內頁和首頁維持一致。','L:fusheng/service'],
@@ -1615,7 +1631,7 @@ a.yw:hover .ynm2 b{transform:none!important}
      home:'L:fusheng/home',
      pages:[['關於復盛應用','L:fusheng/about','Website'],['產業應用','L:fusheng/industry','Website'],['產業應用 — 航太','L:fusheng/aerospace','Website'],['產業應用 — 高爾夫','L:fusheng/golf','Website'],['服務與技術','L:fusheng/service','Website'],['服務與技術 — 碳纖維','L:fusheng/carbon','Website'],['人力資源','L:fusheng/hr','Website'],['投資人專區','L:fusheng/ir','IR'],['投資人專區 — 內頁 01','L:fusheng/ir-1','IR'],['投資人專區 — 內頁 02','L:fusheng/ir-2','IR'],['投資人專區 — 內頁 03','L:fusheng/ir-3','IR'],['ESG 總覽','L:fusheng/esg','ESG'],['ESG — 永續環境','L:fusheng/environment','ESG'],['ESG — 風險資訊','L:fusheng/risk','ESG'],['ESG — 健康安全','L:fusheng/safety','ESG']]},
     {key:'angle',
-     roles:[['資訊架構','保留舊站 6 個主選單，作品分成「精選作品」與「歷年案例」兩層。'],
+     roles:[['頁面版面規劃','依 PM 與客戶確認的架構（沿用 6 個主選單、作品分兩層），規劃各頁版面與閱讀順序。'],
         ['視覺設計','以橘紅錯位色塊與大幅實景照片建立版面規則，完成全站頁面設計。'],
         ['網頁素材與元件','作品卡片、裝修流程編號、秘笈文章版型等元件設計。'],
         ['建置與 RWD','以 WordPress、Elementor Pro 建置，設定全站色彩與字體變數，並調校三種裝置版面。']],
@@ -1639,7 +1655,7 @@ a.yw:hover .ynm2 b{transform:none!important}
      home:'L:angle/home',
      pages:[['關於意力','L:angle/about','Website'],['精選作品','L:angle/works','Website'],['作品內頁 01','L:angle/work-detail','Website'],['作品內頁 02','L:angle/work-detail2','Website'],['歷年案例','L:angle/cases','Website'],['裝修流程','L:angle/process','Website'],['辦公室設計秘笈','L:angle/guide','Website'],['秘笈內頁','L:angle/guide-detail','Website'],['聯絡我們','L:angle/contact','Website']]},
     {key:'chunho',
-     roles:[['資訊架構','第一個正式官網，從零規劃 5 個主選單與頁面層級。'],
+     roles:[['頁面版面規劃','第一個正式官網，依 PM 與客戶確認的 5 個主選單，規劃各頁版面與閱讀順序。'],
         ['視覺設計','以深墨綠與金色建立品牌視覺，完成全站頁面設計。'],
         ['網頁素材與元件','服務流程圖示、案例卡片、最新消息版型等元件設計。'],
         ['建置與 RWD','約一個月內完成建置與上線，並調校桌機、平板、手機版面。']],
@@ -1663,7 +1679,7 @@ a.yw:hover .ynm2 b{transform:none!important}
      home:'L:chunho/home',
      pages:[['關於我們','L:chunho/about','Website'],['服務內容','L:chunho/service','Website'],['案例展示','L:chunho/works','Website'],['最新消息','L:chunho/news','Website'],['最新消息內頁','L:chunho/news-detail','Website'],['聯絡我們','L:chunho/contact','Website']]},
     {key:'yuanjen',
-     roles:[['資訊架構','舊站 7 個主選單整併為 6 個，產品改依事業部分類，新增人才招募。'],
+     roles:[['頁面版面規劃','依 PM 與客戶確認的新架構（7 個選單整併為 6 個、產品依事業部分類），規劃各頁版面。'],
         ['視覺設計','以藍色漸層、幾何圓弧與六角形章節圖示建立視覺，完成全站頁面設計。'],
         ['網頁素材與元件','產品卡片、財務表格、側邊選單等元件設計。'],
         ['建置與 RWD','以 WordPress、Elementor Pro 建置中英雙語網站，並調校三種裝置版面。']],
@@ -1856,7 +1872,7 @@ a.yw:hover .ynm2 b{transform:none!important}
       </section>
 
       <section class="psx">
-        ${sec('Information Architecture','資訊架構','')}
+        ${sec('Information Architecture','資訊架構','架構由專案 PM 與客戶討論確認，此為上線後的網站地圖。')}
         <div class="pbody"><div class="in2 ia2">
           <div class="ileg">${Object.entries(AUD).filter(([k])=>aus.has(k)).map(([k,v])=>`<span class="au ${k}">${v}</span>`).join('')}<span class="lbl">標示每個主選單主要服務的對象</span></div>
           <div class="itree" style="--n:${p.sitemap.length}">
@@ -1903,13 +1919,14 @@ a.yw:hover .ynm2 b{transform:none!important}
       </section>`).join('')}
       <section class="pcredit"><div class="ci"><h2 class="sect">Credit<small>製作分工</small></h2>
         <ul class="cl">
-          <li><p class="cr">資訊架構</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">資訊架構</p><p class="cm">專案 PM 與客戶討論確認</p></li>
           <li><p class="cr">視覺設計</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
           <li><p class="cr">網站建置（WordPress / Elementor）</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
           <li><p class="cr">執行公司</p><p class="cm">振作雲科技</p></li>
           <li><p class="cr">網頁素材與元件</p><p class="cm">Brian</p></li>
           ${p.solo?'':'<li><p class="cr">提案與首頁</p><p class="cm">振作雲科技 設計主管</p></li>'}
-          <li><p class="cr">攝影・文案・Logo</p><p class="cm">客戶提供</p></li>
+          <li><p class="cr">文案・Logo</p><p class="cm">客戶提供</p></li>
+          <li><p class="cr">圖片選用</p><p class="cm">Brian（素材圖庫挑選與修圖）</p></li>
           <li style="grid-column:1/-1"><p class="cr">標籤</p><p class="cm" style="opacity:.75">${p.tags.map(t=>'#'+t).join('　')}</p></li>
         </ul></div></section>
       <a class="pnext" data-tone="${n.tone}" href="#work-${n.key}">${vtag(n,'pv')}<div class="gpanel"><p class="lbl">Next — ${pad((i+1)%N+1)}</p><p class="nt"><span class="roll"><span>${n.zh}</span><span aria-hidden="true">${n.zh}</span></span>${arr}</p><p class="lbl" style="position:relative">${n.en}</p></div></a>`;
@@ -1993,7 +2010,7 @@ a.yw:hover .ynm2 b{transform:none!important}
     const PIM=p=>[p.home,...p.pages.slice(0,3).map(x=>x[1])].map(id=>D(id,600));
     const YEARS=[
       {y:'2026',items:[
-        {k:'yuanjen',type:'上市櫃企業官網・IR・ESG',role:'提案、資訊架構、視覺設計、全站建置'},
+        {k:'yuanjen',type:'上市櫃企業官網・IR・ESG',role:'提案、視覺設計、全站建置'},
         {k:'angle',type:'室內設計品牌官網',role:'提案、視覺設計、作品案例系統、全站建置'},
         {k:'chunho',type:'營造公司形象官網',role:'提案、視覺設計、全站建置'},
         {n:'康揚輔具',type:'國際公司形象官網',role:'主管設計新版型後由我接手，負責全球 7 個站點的建置與後續改版',url:'https://www.karmamedical.com/'},
