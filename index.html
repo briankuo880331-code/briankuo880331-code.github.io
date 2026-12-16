@@ -1337,7 +1337,7 @@ a.yw:hover .ynm2 b{transform:none!important}
   .pnav{display:flex;flex-direction:column;position:fixed;left:calc(var(--pad)/2 - .6rem);top:50%;transform:translate(-.5rem,-50%);z-index:5;padding:1.25rem 6rem 1.25rem 0;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--expo)}
   .pnav::before{content:"";position:absolute;inset:0 0 0 calc(-1 * (var(--pad)/2 - .6rem));background:linear-gradient(90deg,var(--bg1) calc(100% - 6rem),rgba(255,255,255,0));opacity:0;transition:opacity .4s;z-index:-1}
   .pnav.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
-  .pnav a{display:flex;align-items:center;height:1.5rem;color:var(--ink3);outline:0}
+  .pnav a{display:flex;align-items:center;height:2rem;color:var(--ink3);outline:0}
   .pnav i{flex:none;width:1.25rem;height:1px;position:relative;background:none}
   .pnav i::after{content:"";position:absolute;left:0;top:0;height:1px;width:.5rem;background:var(--ink3);transition:width .5s var(--expo),background-color .3s}
   .pnav a.cur i::after,.pnav a:hover i::after{width:1.25rem;background:var(--white)}
@@ -1348,6 +1348,25 @@ a.yw:hover .ynm2 b{transform:none!important}
   .pnav a:nth-child(2) span{transition-delay:.02s}.pnav a:nth-child(3) span{transition-delay:.04s}.pnav a:nth-child(4) span{transition-delay:.06s}.pnav a:nth-child(5) span{transition-delay:.08s}.pnav a:nth-child(6) span{transition-delay:.1s}.pnav a:nth-child(7) span{transition-delay:.12s}.pnav a:nth-child(8) span{transition-delay:.14s}.pnav a:nth-child(9) span{transition-delay:.16s}.pnav a:nth-child(10) span{transition-delay:.18s}.pnav a:nth-child(11) span{transition-delay:.2s}.pnav a:nth-child(12) span{transition-delay:.22s}
   .pnav a.cur span,.pnav a:hover span{color:var(--white)}
   .pnav a:focus-visible i::after{width:1.25rem;background:var(--white)}
+}
+
+/* v32 overview merged with role */
+.povt .roles{border-top:1px solid var(--border)}
+.povt .roles li{padding:.85rem 0;grid-template-columns:2.25rem 1fr;border-bottom:1px solid var(--border)}
+.povt .roles li:last-child{border-bottom:1px solid var(--border)}
+.povt .roles b{font-size:.875rem}
+.povs{margin-top:4rem}
+.povs .st2{grid-template-columns:repeat(4,1fr);height:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.povs .st2>div{border-bottom:0!important;border-right:1px solid var(--border)!important;padding:1.4rem 1.5rem!important}
+.povs .st2>div:first-child{padding-left:0!important}
+.povs .st2>div:last-child{border-right:0!important}
+.povs .psi2{margin-top:0!important;border-top:0!important}
+@media (max-width:768px){
+  .povs{margin-top:2.5rem}
+  .povs .st2{grid-template-columns:1fr 1fr}
+  .povs .st2>div:nth-child(2){border-right:0!important}
+  .povs .st2>div:nth-child(-n+2){border-bottom:1px solid var(--border)!important}
+  .povs .st2>div:nth-child(odd){padding-left:0!important}
 }
 </style>
 </head>
@@ -1816,7 +1835,20 @@ a.yw:hover .ynm2 b{transform:none!important}
       <div class="pcover"><div class="pb"><div class="pi px" data-manual="1">${img(p.cover||p.home,1400,p.zh,false)}</div></div></div>
 
       <div class="pov"><div class="povi"><div><h2 class="sect">Overview<small style="display:block;font-size:.8125rem;font-weight:400;opacity:.6;margin-top:.15rem">專案概要</small></h2></div>
-        <div class="povt"><h3>專案背景</h3>${p.brief.map(t=>`<p>${t}</p>`).join('')}<h3>設計理念</h3>${p.concept.map(t=>`<p>${t}</p>`).join('')}</div></div></div>
+        <div class="povt"><h3>專案背景</h3>${p.brief.map(t=>`<p>${t}</p>`).join('')}<h3>設計理念</h3>${p.concept.map(t=>`<p>${t}</p>`).join('')}<h3>我負責的部分</h3><ul class="roles">
+            <li><span class="n">00</span><div><b>${p.solo?'獨立完成':'接手設計與建置'}</b><p>${p.roleNote}</p></div></li>
+            ${p.roles.map((r,j)=>`<li><span class="n">${pad(j+1)}</span><div><b>${r[0]}</b><p>${r[1]}</p></div></li>`).join('')}
+            ${p.ai?`<li class="rai"><span class="n">${pad(p.roles.length+1)}</span><div><b>AI 協作</b><p>${p.ai}</p></div></li>`:''}
+          </ul></div></div>
+        <div class="povs"><div class="st2">
+            <div><span class="k">Pages　網站頁面</span><span class="v">${total}<small>頁</small></span><span class="d">含首頁與各層內頁</span></div>
+            <div><span class="k">Designs　設計稿</span><span class="v">${p.pages.length+1}<small>張</small></span><span class="d">本頁展示的頁面設計</span></div>
+            <div><span class="k">Languages　語系</span><span class="v">${p.langs.length}<small>種</small></span><span class="d">${p.langs.join('・')}</span></div>
+            ${p.duration?`<div><span class="k">Duration　製作期間</span><span class="v">${p.duration}<small>個月</small></span><span class="d">從設計到上線（約）</span></div>`:`<div><span class="k">Audience　服務對象</span><span class="v">${aus.size}<small>種</small></span><span class="d">${[...aus].map(a=>AUD[a]).join('・')}</span></div>`}
+          </div>
+          <div class="psi2"><p class="lbl">Quality　上線品質檢測</p>
+            <ul>${[['SEO',p.psi.s],['最佳做法',p.psi.b],['無障礙',p.psi.a]].map(q=>`<li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="t"/><circle cx="50" cy="50" r="46" class="v" style="--q:${q[1]}"/></svg><b>${q[1]}</b><span>${q[0]}</span></li>`).join('')}</ul>
+            <p class="d">Google PageSpeed Insights 手機版檢測（2026.12）<br>建置時遵循語意化標題、圖片替代文字等規範。</p></div></div></div>
 
       <section class="psx">
         ${sec('Design Decisions','設計決策','')}
@@ -1853,25 +1885,6 @@ a.yw:hover .ynm2 b{transform:none!important}
         </div></div>
       </section>
 
-      <section class="psx">
-        ${sec('My Role & Results','我負責的部分與成果','')}
-        <div class="pbody"><div class="in2 rr2">
-          <div><ul class="roles">
-            <li><span class="n">00</span><div><b>${p.solo?'獨立完成':'接手設計與建置'}</b><p>${p.roleNote}</p></div></li>
-            ${p.roles.map((r,j)=>`<li><span class="n">${pad(j+1)}</span><div><b>${r[0]}</b><p>${r[1]}</p></div></li>`).join('')}
-            ${p.ai?`<li class="rai"><span class="n">${pad(p.roles.length+1)}</span><div><b>AI 協作</b><p>${p.ai}</p></div></li>`:''}
-          </ul></div>
-          <div class="st2">
-            <div><span class="k">Pages　網站頁面</span><span class="v">${total}<small>頁</small></span><span class="d">含首頁與各層內頁</span></div>
-            <div><span class="k">Designs　設計稿</span><span class="v">${p.pages.length+1}<small>張</small></span><span class="d">本頁展示的頁面設計</span></div>
-            <div><span class="k">Languages　語系</span><span class="v">${p.langs.length}<small>種</small></span><span class="d">${p.langs.join('・')}</span></div>
-            ${p.duration?`<div><span class="k">Duration　製作期間</span><span class="v">${p.duration}<small>個月</small></span><span class="d">從設計到上線（約）</span></div>`:`<div><span class="k">Audience　服務對象</span><span class="v">${aus.size}<small>種</small></span><span class="d">${[...aus].map(a=>AUD[a]).join('・')}</span></div>`}
-          </div>
-          <div class="psi2"><p class="lbl">Quality　上線品質檢測</p>
-            <ul>${[['SEO',p.psi.s],['最佳做法',p.psi.b],['無障礙',p.psi.a]].map(q=>`<li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="t"/><circle cx="50" cy="50" r="46" class="v" style="--q:${q[1]}"/></svg><b>${q[1]}</b><span>${q[0]}</span></li>`).join('')}</ul>
-            <p class="d">Google PageSpeed Insights 手機版檢測（2026.12）<br>建置時遵循語意化標題、圖片替代文字等規範。</p></div>
-        </div></div>
-      </section>
 
       <section class="psx">
         ${sec('Responsive','響應式設計','同一套內容在桌機與手機上的呈現。')}
