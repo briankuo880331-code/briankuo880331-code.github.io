@@ -1250,6 +1250,65 @@ a.yw:hover .ynm2 b{transform:none!important}
   .mbtn{display:none!important}
 }
 @media (max-width:768px){.psi2 ul{gap:2rem}.psi2 b{font-size:1.75rem}}
+
+/* ===== v25: works card pan on hover, IA mobile line fix, decisions with images, before/after block, quality rings ===== */
+.wcard .cw{container-type:size}
+.wcard .cw img{transform-origin:50% 0}
+@media (hover:hover){
+  .wcard:hover .cw img{transform:translateY(calc(-100% + 100cqh))!important;transition:transform 6s cubic-bezier(.45,.05,.4,1)!important}
+  .wcard .cw img{transition:transform 1.2s var(--expo)!important}
+}
+@media (max-width:768px){
+  .iroot::after{left:calc(1.25rem - 1px)!important;height:calc(1.5rem + 1px)}
+  .ibus{margin-left:1.25rem!important}
+}
+.dd3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 1.875rem;padding:1.875rem 0 2.5rem}
+.dd3 li{display:flex;flex-direction:column;gap:1.5rem}
+.dt3{flex:1}
+.dt3 .n{display:block;font-size:.75rem;color:var(--ink2);margin-bottom:.9rem}
+.dt3 b{display:block;font-weight:500;font-size:1.0625rem;line-height:1.5}
+.dt3 p{margin-top:.75rem;font-size:.875rem;line-height:2;opacity:.85}
+.dw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2);outline:1px solid var(--border);outline-offset:-1px;container-type:size}
+.dw img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform 1.2s var(--expo)}
+@media (hover:hover){.dd3 li:hover .dw img{transform:translateY(calc(-100% + 100cqh));transition:transform 6s cubic-bezier(.45,.05,.4,1)}}
+.bfa{padding:1.875rem 0 2.5rem}
+.bfa .ichg{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem;border-bottom:1px solid var(--border)}
+.bfi{display:grid;grid-template-columns:1fr 1fr;gap:1.875rem;margin-top:2.5rem}
+.bfi.one{grid-template-columns:1fr 1fr}
+.bfi .bw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2);outline:1px solid var(--border);outline-offset:-1px;container-type:size}
+.bfi .bw img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform 1.2s var(--expo)}
+@media (hover:hover){.bfi figure:hover .bw img{transform:translateY(calc(-100% + 100cqh));transition:transform 6s cubic-bezier(.45,.05,.4,1)}}
+.bfi figcaption{display:flex;gap:.75rem;align-items:baseline;padding-top:.75rem;font-size:.8125rem}
+.psi2 ul{display:flex;gap:3rem;margin:1.5rem 0 1.25rem}
+.psi2 li{position:relative;width:7.5rem;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.psi2 svg{width:7.5rem;height:7.5rem;transform:rotate(-90deg)}
+.psi2 circle{fill:none;stroke-width:1.5}
+.psi2 circle.t{stroke:var(--border)}
+.psi2 circle.v{stroke:var(--white);stroke-dasharray:289;stroke-dashoffset:calc(289 - 289 * var(--q) / 100);transition:stroke-dashoffset 1.6s var(--expo)}
+.psi2 li b{position:absolute;top:0;left:0;width:7.5rem;height:7.5rem;display:grid;place-items:center;font-size:2rem;font-weight:400}
+.psi2 li span{font-size:.8125rem;color:var(--ink2)}
+@media (max-width:1000px){.dd3{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){
+  .dd3{grid-template-columns:1fr;gap:2.5rem}
+  .bfa .ichg{grid-template-columns:1fr}
+  .bfi{grid-template-columns:1fr;gap:1.5rem}
+  .psi2 ul{gap:1.25rem;justify-content:space-between}
+  .psi2 li{width:5.5rem}.psi2 svg,.psi2 li b{width:5.5rem;height:5.5rem}.psi2 li b{font-size:1.5rem}
+}
+.psi2:not(.on) circle.v{stroke-dashoffset:289}
+
+/* v26 */
+.pcredit .sect small{display:block;font-size:.8125rem;font-weight:400;color:var(--ink2);margin-top:.15rem}
+.olist dt small{font-size:inherit;margin-left:.75em}
+.olist div{grid-template-columns:12rem 1fr}
+@media (max-width:768px){.olist div{grid-template-columns:1fr;gap:.35rem}}
+.wcard .go{clip-path:circle(50%);isolation:isolate}
+.wcard .go svg+svg{transform:translateX(-260%)}
+@media (hover:hover){.wcard:hover .go svg:first-child{transform:translateX(260%)}}
+
+/* v27: num corner no hairline */
+.wcard .cw{clip-path:inset(0)}
+.wcard .num{top:-2px!important;right:-2px!important;padding-top:calc(.45rem + 2px);padding-right:calc(.85rem + 2px);box-shadow:0 0 0 1px var(--bg1)}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1409,14 +1468,14 @@ a.yw:hover .ynm2 b{transform:none!important}
 
     <section class="asec" id="a-outline">
       <div class="ag">
-        <h2 class="sect rv"><span class="m"><span>Outline</span></span></h2>
+        <div class="rv"><h2 class="sect"><span class="m"><span>Outline</span></span></h2><p class="lbl" style="margin-top:.75rem">基本資料</p></div>
         <dl class="olist fade">
-          <div><dt>Name</dt><dd>Brian Kuo</dd></div>
-          <div><dt>Role</dt><dd>Web Designer</dd></div>
-          <div><dt>Based in</dt><dd>Taipei, Taiwan</dd></div>
-          <div><dt>Industries</dt><dd>製造、營造、室內設計、石化貿易、上市櫃公司</dd></div>
-          <div><dt>Tools</dt><dd>Figma / Photoshop / Illustrator / WordPress / Elementor Pro / HTML・CSS・JavaScript</dd></div>
-          <div><dt>Contact</dt><dd><a class="ul" href="mailto:briankuo880331@gmail.com">briankuo880331@gmail.com</a></dd></div>
+          <div><dt>Name<small>姓名</small></dt><dd>Brian Kuo</dd></div>
+          <div><dt>Role<small>職稱</small></dt><dd>網頁設計師 Web Designer</dd></div>
+          <div><dt>Based in<small>所在地</small></dt><dd>台灣・台北</dd></div>
+          <div><dt>Industries<small>經手產業</small></dt><dd>製造、營造、室內設計、石化貿易、上市櫃公司</dd></div>
+          <div><dt>Tools<small>使用工具</small></dt><dd>Figma / Photoshop / Illustrator / WordPress / Elementor Pro / HTML・CSS・JavaScript</dd></div>
+          <div><dt>Contact<small>聯絡方式</small></dt><dd><a class="ul" href="mailto:briankuo880331@gmail.com">briankuo880331@gmail.com</a></dd></div>
         </dl>
       </div>
     </section>
@@ -1471,11 +1530,11 @@ a.yw:hover .ynm2 b{transform:none!important}
         ['內頁資訊架構','投資人專區整理為公司概況、財務資訊、公司治理、股東資訊四大類；ESG 拆成 6 個子頁。'],
         ['網頁素材與元件','頁面中的圖像素材、圖示、數據卡片等元件設計。'],
         ['內頁建置與 RWD','以 WordPress、Elementor Pro 建置全部內頁，並調校桌機、平板、手機的版面。']],
-     dd:[['把首頁的規則延伸到所有內頁','首頁與提案方向由主管完成，我接手後沿用品牌紅與中性色的用色規則，建立內頁共用的標題、卡片、表格與數據區塊樣式，讓十幾個內頁和首頁維持一致。'],
-       ['投資人專區整理成四大類','投資人要找的資料多而零散，我把投資人專區整理為公司概況、財務資訊、公司治理、股東資訊四大類，每類底下再分子頁，讓股東能依需求直接找到資料。'],
-       ['用背景深淺切換「看」與「讀」','產業應用、服務與技術等形象內頁用深色滿版攝影呈現金屬質感；財務與永續等資料頁回到淺灰底，以卡片整理，讓看圖和讀資料的節奏分開。']],
+     dd:[['把首頁的規則延伸到所有內頁','首頁與提案方向由主管完成，我接手後沿用品牌紅與中性色的用色規則，建立內頁共用的標題、卡片、表格與數據區塊樣式，讓十幾個內頁和首頁維持一致。','L:fusheng/service'],
+       ['投資人專區整理成四大類','投資人要找的資料多而零散，我把投資人專區整理為公司概況、財務資訊、公司治理、股東資訊四大類，每類底下再分子頁，讓股東能依需求直接找到資料。','L:fusheng/ir'],
+       ['用背景深淺切換「看」與「讀」','產業應用、服務與技術等形象內頁用深色滿版攝影呈現金屬質感；財務與永續等資料頁回到淺灰底，以卡片整理，讓看圖和讀資料的節奏分開。','L:fusheng/esg']],
      psi:{a:84,b:96,s:85},
-     ia:{rule:'以「誰在看」分區：客戶看產業應用與技術，投資人看財務與治理，求職者看人力資源。',
+     ia:{oldImg:'images/before/fusheng.webp',oldDate:'2024.06 網路時光機',rule:'以「誰在看」分區：客戶看產業應用與技術，投資人看財務與治理，求職者看人力資源。',
        old:['關於復盛應用','產品應用','服務','投資人關係','環境保護與安全','人力資源'],
        changes:['舊站多為單頁介紹，新版把產業應用、服務與技術拆成 7 個與 11 個獨立頁面','投資人關係擴充為公司概況、財務資訊、公司治理、股東資訊四大類','環境保護與安全升級為 ESG 專區，新增重大議題、價值鏈、ESG 資料庫','新增新聞中心與聯絡表單（舊站僅提供 email 連結）'],
        tasks:[['C','了解加工技術','服務與技術','鍛造'],['I','查看月營收','投資人專區','財務資訊','月營收報告'],['J','了解職缺與福利','人力資源']]},zh:'復盛應用科技',en:'Fusheng Precision',client:'復盛應用科技股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2025.12',
@@ -1501,9 +1560,9 @@ a.yw:hover .ynm2 b{transform:none!important}
         ['視覺設計','以橘紅錯位色塊與大幅實景照片建立版面規則，完成全站頁面設計。'],
         ['網頁素材與元件','作品卡片、裝修流程編號、秘笈文章版型等元件設計。'],
         ['建置與 RWD','以 WordPress、Elementor Pro 建置，設定全站色彩與字體變數，並調校三種裝置版面。']],
-     dd:[['讓作品照片當主角','企業客戶主要透過過往案例判斷要不要合作，所以版面大量留白、文字精簡，作品頁以大幅實景照片為主；案例分成「精選作品」深入介紹與「歷年案例」快速瀏覽兩層，兼顧深度與數量。'],
-       ['橘紅色塊刻意跨越邊界','讓品牌橘紅色塊跨過照片與文字的邊界，形成錯位疊加，呼應室內設計「切割與重組空間」的本質，也讓網站有一個能被記住的視覺特徵。'],
-       ['保留舊客戶熟悉的路徑','舊站的 6 個主選單維持不變，改版重點放在內容呈現與視覺，讓回訪的客戶不用重新找路。']],
+     dd:[['讓作品照片當主角','企業客戶主要透過過往案例判斷要不要合作，所以版面大量留白、文字精簡，作品頁以大幅實景照片為主；案例分成「精選作品」深入介紹與「歷年案例」快速瀏覽兩層，兼顧深度與數量。','L:angle/work-detail'],
+       ['橘紅色塊刻意跨越邊界','讓品牌橘紅色塊跨過照片與文字的邊界，形成錯位疊加，呼應室內設計「切割與重組空間」的本質，也讓網站有一個能被記住的視覺特徵。','L:angle/about'],
+       ['保留舊客戶熟悉的路徑','舊站的 6 個主選單維持不變，改版重點放在內容呈現與視覺，讓回訪的客戶不用重新找路。','L:angle/works']],
      psi:{a:91,b:100,s:100},
      ia:{rule:'以「客戶決策順序」排列：先認識團隊，再看作品與案例，最後了解流程並聯絡。',
        old:['關於意力','精選作品','歷年案例','裝修流程','辦公室設計秘笈','聯絡我們'],
@@ -1525,9 +1584,9 @@ a.yw:hover .ynm2 b{transform:none!important}
         ['視覺設計','以深墨綠與金色建立品牌視覺，完成全站頁面設計。'],
         ['網頁素材與元件','服務流程圖示、案例卡片、最新消息版型等元件設計。'],
         ['建置與 RWD','約一個月內完成建置與上線，並調校桌機、平板、手機版面。']],
-     dd:[['墨綠與金色，扭轉營造業的冷硬印象','營造業網站多半是灰、藍等工程色。春賀以深墨綠為主色、金色點綴，兩者都節制使用：墨綠傳達穩重可靠，金色帶出品質感。'],
-       ['把施工流程放到前面','業主選營造廠時最在意過程是否透明。服務內容以分階段流程呈現，並強調證照、BIM 與影像紀錄等品管制度，用看得到的流程建立信任。'],
-       ['架構收斂，一個月上線','這是春賀第一個正式官網。主選單收斂為 5 個，全站重複使用同一套區塊規則，把力氣集中在服務與案例頁，確保時程內上線且品質一致。']],
+     dd:[['墨綠與金色，扭轉營造業的冷硬印象','營造業網站多半是灰、藍等工程色。春賀以深墨綠為主色、金色點綴，兩者都節制使用：墨綠傳達穩重可靠，金色帶出品質感。','L:chunho/about'],
+       ['把施工流程放到前面','業主選營造廠時最在意過程是否透明。服務內容以分階段流程呈現，並強調證照、BIM 與影像紀錄等品管制度，用看得到的流程建立信任。','L:chunho/service'],
+       ['架構收斂，一個月上線','這是春賀第一個正式官網。主選單收斂為 5 個，全站重複使用同一套區塊規則，把力氣集中在服務與案例頁，確保時程內上線且品質一致。','L:chunho/works']],
      psi:{a:88,b:96,s:100},
      ia:{rule:'以「業主最在意的事」排序：先建立信任（關於、服務流程），再用案例證明，最後聯絡。',
        old:null,oldNote:'春賀過去沒有正式官網，這是第一個完整的企業網站，架構從零規劃。',
@@ -1549,11 +1608,11 @@ a.yw:hover .ynm2 b{transform:none!important}
         ['視覺設計','以藍色漸層、幾何圓弧與六角形章節圖示建立視覺，完成全站頁面設計。'],
         ['網頁素材與元件','產品卡片、財務表格、側邊選單等元件設計。'],
         ['建置與 RWD','以 WordPress、Elementor Pro 建置中英雙語網站，並調校三種裝置版面。']],
-     dd:[['以使用者身分分區，而不是公司部門','舊站 7 個主選單把公司治理、利害關係人分散在不同區。新版將它們併入投資人專區，產品改依事業部分類，並新增人才招募，讓客戶、投資人與求職者各自有清楚的入口。'],
-       ['大量資料用白卡片與表格整理','化學品規格、財報與治理資料都很多，資訊區回到白底，以卡片、淺色表格與側邊選單整理，讓客戶找產品、投資人找財報，都在固定的位置用固定的方式找到。'],
-       ['幾何漸層讓傳統產業變現代','頁首與重點區用藍色漸層、同心圓與大圓弧色塊，帶出化學與流體的流動感；章節以六角形圖示開頭，取自化學結構式的意象。']],
+     dd:[['以使用者身分分區，而不是公司部門','舊站 7 個主選單把公司治理、利害關係人分散在不同區。新版將它們併入投資人專區，產品改依事業部分類，並新增人才招募，讓客戶、投資人與求職者各自有清楚的入口。','L:yuanjen/ir'],
+       ['大量資料用白卡片與表格整理','化學品規格、財報與治理資料都很多，資訊區回到白底，以卡片、淺色表格與側邊選單整理，讓客戶找產品、投資人找財報，都在固定的位置用固定的方式找到。','L:yuanjen/products'],
+       ['幾何漸層讓傳統產業變現代','頁首與重點區用藍色漸層、同心圓與大圓弧色塊，帶出化學與流體的流動感；章節以六角形圖示開頭，取自化學結構式的意象。','L:yuanjen/esg']],
      psi:{a:93,b:96,s:100},
-     ia:{rule:'以「使用者身分」分區，而不是公司部門：客戶找產品、投資人找治理與財務、求職者找職缺。',
+     ia:{oldImg:'images/before/yuanjen.webp',oldDate:'2025.01 網路時光機',rule:'以「使用者身分」分區，而不是公司部門：客戶找產品、投資人找治理與財務、求職者找職缺。',
        old:['關於元禎','產品介紹','投資人園地','公司治理','企業社會責任','利害關係人專區','聯絡我們'],
        changes:['公司治理、利害關係人專區併入投資人專區，主選單由 7 個精簡為 6 個','產品由品項分類（化學品、塑膠原料、溶劑…）改為依事業部分類，與業務窗口對應','企業社會責任升級為企業永續發展','新增人才招募，讓求職者有獨立入口'],
        tasks:[['C','找潤滑油產品','產品介紹','潤滑油部'],['I','查公司治理資訊','投資人專區','公司治理'],['J','看職缺','人才招募']]},zh:'元禎企業',en:'Yuan Jen Enterprises',client:'元禎企業股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2026.06',
@@ -1721,7 +1780,7 @@ a.yw:hover .ynm2 b{transform:none!important}
 
       <section class="psx">
         ${sec('Design Decisions','設計決策','')}
-        <div class="pbody"><div class="in2"><ul class="roles dd2">${p.dd.map((d,j)=>`<li><span class="n">${pad(j+1)}</span><div><b>${d[0]}</b><p>${d[1]}</p></div></li>`).join('')}</ul></div></div>
+        <div class="pbody"><div class="in2"><ul class="dd3">${p.dd.map((d,j)=>`<li><div class="dt3"><span class="n">${pad(j+1)}</span><b>${d[0]}</b><p>${d[1]}</p></div><div class="dw px" data-delay="${j*100}">${img(d[2],800,d[0])}</div></li>`).join('')}</ul></div></div>
       </section>
 
       <section class="psx">
@@ -1732,13 +1791,19 @@ a.yw:hover .ynm2 b{transform:none!important}
             <div class="iroot"><b>首頁</b><small>${p.url.replace(/^https?:\/\//,'').replace(/\/$/,'')}</small></div>
             <div class="ibus">${p.sitemap.map(nd=>`<div class="inode"><div class="ib"><b>${nd[0]}</b><span class="tg">${nd[1].split('').map(a=>`<i class="au ${a}">${AUD[a]}</i>`).join('')}</span></div>${iKids(nd[2])}</div>`).join('')}</div>
           </div>
-          <div class="iasub${p.ia.old?'':' one'}">
-            ${p.ia.old?`<div class="iabf"><p class="lbl">Before → After　改版前後</p><ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
-            <div class="iapath"><p class="lbl">Key paths　關鍵路徑</p>
-              <ul>${p.ia.tasks.map(t=>`<li><span class="au ${t[0]}">${AUD[t[0]]}</span><div><b>${t[1]}</b><p class="pth"><span>首頁</span>${t.slice(2).map(x=>`<i></i><span>${x}</span>`).join('')}</p></div><em>${t.length-2}<small>${t.length-2>1?'clicks':'click'}</small></em></li>`).join('')}</ul></div>
-          </div>
         </div></div>
       </section>
+
+      ${p.ia.old?`<section class="psx">
+        ${sec('Before → After','改版前後','')}
+        <div class="pbody"><div class="in2 bfa">
+          <ul class="ichg">${p.ia.changes.map(x=>`<li>${x}</li>`).join('')}</ul>
+          <div class="bfi${p.ia.oldImg?'':' one'}">
+            ${p.ia.oldImg?`<figure><div class="bw"><img src="${p.ia.oldImg}" alt="${p.zh} 舊網站" loading="lazy" decoding="async"></div><figcaption><span class="lbl">Before</span>舊網站${p.ia.oldDate?`（${p.ia.oldDate}）`:''}</figcaption></figure>`:''}
+            <figure><div class="bw px">${img(p.cover||p.home,900,p.zh+' 新網站')}</div><figcaption><span class="lbl">After</span>新網站</figcaption></figure>
+          </div>
+        </div></div>
+      </section>`:''}
 
       <section class="psx">
         ${sec('Color & Typography','色彩與字體','取自網站實際的全站設定（Elementor Global Colors / Fonts）。')}
@@ -1762,9 +1827,9 @@ a.yw:hover .ynm2 b{transform:none!important}
             <div><span class="k">Languages　語系</span><span class="v">${p.langs.length}<small>種</small></span><span class="d">${p.langs.join('・')}</span></div>
             ${p.duration?`<div><span class="k">Duration　製作期間</span><span class="v">${p.duration}<small>個月</small></span><span class="d">從設計到上線（約）</span></div>`:`<div><span class="k">Audience　服務對象</span><span class="v">${aus.size}<small>種</small></span><span class="d">${[...aus].map(a=>AUD[a]).join('・')}</span></div>`}
           </div>
-          <div class="psi2"><p class="lbl">Quality　上線品質檢測</p><ul>
-            <li><b>${p.psi.s}</b><span>SEO</span></li><li><b>${p.psi.b}</b><span>最佳做法</span></li><li><b>${p.psi.a}</b><span>無障礙</span></li></ul>
-            <p class="d">Google PageSpeed Insights 手機版檢測（2026.12）。建置時遵循語意化標題、圖片替代文字等規範。</p></div>
+          <div class="psi2"><p class="lbl">Quality　上線品質檢測</p>
+            <ul>${[['SEO',p.psi.s],['最佳做法',p.psi.b],['無障礙',p.psi.a]].map(q=>`<li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="t"/><circle cx="50" cy="50" r="46" class="v" style="--q:${q[1]}"/></svg><b>${q[1]}</b><span>${q[0]}</span></li>`).join('')}</ul>
+            <p class="d">Google PageSpeed Insights 手機版檢測（2026.12）<br>建置時遵循語意化標題、圖片替代文字等規範。</p></div>
         </div></div>
       </section>
 
@@ -1783,16 +1848,16 @@ a.yw:hover .ynm2 b{transform:none!important}
         <div class="pch"><div class="pchi"><div><h2 class="sect">${g}<small style="display:block;font-size:.8125rem;font-weight:400;opacity:.6;margin-top:.15rem">${labels[g]||g}</small></h2></div>${gi===0?`<p class="lk"><a class="ul" href="${p.url}" target="_blank" rel="noopener">${p.url}<span class="ic">${ext}</span></a></p>`:''}</div></div>
         <div class="pgal">${groups[g].map(pg=>{no++;return `<figure><div class="pw px" data-id="${pg[1]}" data-delay="${(no%4)*80}">${img(pg[1],480,pg[0])}</div><figcaption><span class="lbl">${pad(no)}</span><span class="roll"><span>${pg[0]}</span><span aria-hidden="true">${pg[0]}</span></span></figcaption></figure>`}).join('')}</div>
       </section>`).join('')}
-      <section class="pcredit"><div class="ci"><h2 class="sect">Credit</h2>
+      <section class="pcredit"><div class="ci"><h2 class="sect">Credit<small>製作分工</small></h2>
         <ul class="cl">
-          <li><p class="cr">Information Architecture</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Visual Design</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Web Build (WordPress / Elementor)</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
-          <li><p class="cr">Agency</p><p class="cm">振作雲科技</p></li>
-          <li><p class="cr">Web Graphics &amp; Components</p><p class="cm">Brian</p></li>
-          ${p.solo?'':'<li><p class="cr">Proposal &amp; Homepage</p><p class="cm">振作雲科技 設計主管</p></li>'}
-          <li><p class="cr">Photography / Copy / Logo</p><p class="cm">客戶提供</p></li>
-          <li style="grid-column:1/-1"><p class="cr">Tags</p><p class="cm" style="opacity:.75">${p.tags.map(t=>'#'+t).join('　')}</p></li>
+          <li><p class="cr">Information Architecture　資訊架構</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">Visual Design　視覺設計</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">Web Build (WordPress / Elementor)　網站建置</p><p class="cm">Brian${p.solo?'':'（內頁）'}</p></li>
+          <li><p class="cr">Agency　執行公司</p><p class="cm">振作雲科技</p></li>
+          <li><p class="cr">Web Graphics &amp; Components　網頁素材與元件</p><p class="cm">Brian</p></li>
+          ${p.solo?'':'<li><p class="cr">Proposal &amp; Homepage　提案與首頁</p><p class="cm">振作雲科技 設計主管</p></li>'}
+          <li><p class="cr">Photography / Copy / Logo　攝影・文案・Logo</p><p class="cm">客戶提供</p></li>
+          <li style="grid-column:1/-1"><p class="cr">Tags　標籤</p><p class="cm" style="opacity:.75">${p.tags.map(t=>'#'+t).join('　')}</p></li>
         </ul></div></section>
       <a class="pnext" data-tone="${n.tone}" href="#work-${n.key}">${vtag(n,'pv')}<div class="gpanel"><p class="lbl">Next — ${pad((i+1)%N+1)}</p><p class="nt"><span class="roll"><span>${n.zh}</span><span aria-hidden="true">${n.zh}</span></span>${arr}</p><p class="lbl" style="position:relative">${n.en}</p></div></a>`;
     post.scrollTop=0; post.classList.remove('vis');
@@ -1811,6 +1876,7 @@ a.yw:hover .ynm2 b{transform:none!important}
         requestAnimationFrame(step); };
       const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io.unobserve(en.target); en.target.querySelectorAll('.v').forEach((v,i)=>setTimeout(()=>run(v),i*120)); } }),{root:post,threshold:.35});
       const box=post.querySelector('.st2'); if(box) io.observe(box); }
+    { const q=post.querySelector('.psi2'); if(q){ const io2=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ io2.disconnect(); q.classList.add('on'); q.querySelectorAll('li b').forEach(b=>{ const to=+b.textContent, t0=performance.now(); b.textContent='0'; const st=n=>{ const k=Math.min(1,(n-t0)/1600), e=1-Math.pow(2,-10*k); b.textContent=Math.round(to*(k>=1?1:e)); if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); } }),{root:post,threshold:.4}); io2.observe(q); } }
     /* RWD viewer: desktop & mobile switch independently; hover = slow scroll through the page */
     { const lists={d:[[p.homeLbl||'首頁',p.home],...p.pages.map(x=>[x[0],x[1]])].map(x=>[x[0],D(x[1],1600)]),
                    m:p.mob.map((n,k)=>[n,`images/${p.key}/m${k+1}-full.webp`])};
