@@ -1309,6 +1309,21 @@ a.yw:hover .ynm2 b{transform:none!important}
 /* v27: num corner no hairline */
 .wcard .cw{clip-path:inset(0)}
 .wcard .num{top:-2px!important;right:-2px!important;padding-top:calc(.45rem + 2px);padding-right:calc(.85rem + 2px);box-shadow:0 0 0 1px var(--bg1)}
+
+/* v28 */
+.pbody>.in2{border-bottom:0!important}
+.wcard .num{border:0!important;box-shadow:none!important}
+.plink{position:relative;overflow:hidden;isolation:isolate}
+.plink::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg2);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--expo)}
+.plink .pl{transition:transform .6s var(--expo)}
+.plink .pl small{transition:opacity .4s}
+.plink svg{transition:transform .5s var(--expo)}
+@media (hover:hover){
+  .plink:hover::before{transform:scaleX(1);transform-origin:left}
+  .plink:hover .pl small{opacity:1}
+  .plink:hover .pl{transform:translateX(1rem)}
+  .plink:hover svg{transform:translateX(-1rem)}
+}
 </style>
 </head>
 <body data-view="home" class="intro lock">
@@ -1539,7 +1554,7 @@ a.yw:hover .ynm2 b{transform:none!important}
        changes:['舊站多為單頁介紹，新版把產業應用、服務與技術拆成 7 個與 11 個獨立頁面','投資人關係擴充為公司概況、財務資訊、公司治理、股東資訊四大類','環境保護與安全升級為 ESG 專區，新增重大議題、價值鏈、ESG 資料庫','新增新聞中心與聯絡表單（舊站僅提供 email 連結）'],
        tasks:[['C','了解加工技術','服務與技術','鍛造'],['I','查看月營收','投資人專區','財務資訊','月營收報告'],['J','了解職缺與福利','人力資源']]},zh:'復盛應用科技',en:'Fusheng Precision',client:'復盛應用科技股份有限公司',category:'上市公司企業官網・投資人關係・ESG',year:'2025.12',
      crea:['Website','IR','ESG'],url:'https://www.fusheng-precision.com/',lead:'全球最大高爾夫球具製造商',
-     langs:['繁體中文','English'],duration:'4–5',solo:false,ai:'',roleNote:'主管負責提案設計，以及首頁的設計與建置；其餘所有內頁的設計與建置由我完成。',cover:'L:fusheng/golf',homeLbl:'首頁（主管設計）',
+     langs:['繁體中文','English'],duration:'4–5',solo:false,ai:'',roleNote:'主管負責提案設計，以及首頁的設計與建置；其餘所有內頁的設計與建置由我完成。',homeLbl:'首頁（主管設計）',
      brief:['復盛應用科技是全球最大的高爾夫球具製造商，市占超過四成，製造據點橫跨台灣、中國、越南、泰國等，並以同一套精密製造能量延伸至運動休閒、手工具、航太與車用等多元領域。作為上市公司，企業官網必須同時面對三種對象：向海外品牌客戶證明製造實力、向投資人提供透明即時的財務與治理資訊、向社會傳達永續承諾。','本專案從資訊架構重新梳理，整合企業介紹、產業應用、技術服務、投資人關係、ESG 與人才招募，建構一個層次清楚的多語系企業平台，讓一家七十年的製造集團以符合國際大廠規格的數位門面與世界對話。'],
      concept:['全站以品牌紅作為視覺主軸，搭配銀灰、霧白與金屬黑，建立精密製造的質感基底。紅色只用在標題、按鈕與關鍵數字上，在大面積的中性色中一出現就能被看見。產品與形象區塊採用滿版攝影與深色背景，讓金屬製品在光影下成為畫面主角；需要閱讀的資訊區塊則回到明亮的淺灰底，以微圓角卡片與半透明的毛玻璃層次整理內容。','滿版影像與大字級數字建立氣勢，微圓角、毛玻璃與充足的留白讓冷硬的工業質感變得親近；英文浮水印、章節編號與統一的卡片規則貫穿全站，讓長頁面在滑動時保有清楚的節奏。'],
      tags:['企業官網設計','上市櫃公司網站','投資人關係網站','工業製造業','精密製造','ESG永續','多語系網站','RWD響應式設計'],
@@ -1565,7 +1580,7 @@ a.yw:hover .ynm2 b{transform:none!important}
        ['保留舊客戶熟悉的路徑','舊站的 6 個主選單維持不變，改版重點放在內容呈現與視覺，讓回訪的客戶不用重新找路。','L:angle/works']],
      psi:{a:91,b:100,s:100},
      ia:{rule:'以「客戶決策順序」排列：先認識團隊，再看作品與案例，最後了解流程並聯絡。',
-       old:['關於意力','精選作品','歷年案例','裝修流程','辦公室設計秘笈','聯絡我們'],
+       oldImg:'images/before/angle.webp',oldDate:'2025.12 網路時光機',old:['關於意力','精選作品','歷年案例','裝修流程','辦公室設計秘笈','聯絡我們'],
        changes:['保留原有 6 個主選單，舊客戶熟悉的路徑不變','作品分成「精選作品」深入介紹與「歷年案例」快速瀏覽兩層','秘笈文章改為可分類的內頁，方便持續新增'],
        tasks:[['C','看同類型辦公室案例','精選作品','作品內頁'],['C','了解裝修流程與時程','裝修流程'],['C','聯絡估價','聯絡我們']]},zh:'意力室內設計',en:'Angle Space Design',client:'AD 意力室內裝修有限公司',category:'品牌形象官網・作品集網站',year:'2026.03',
      crea:['Website','Branding'],url:'https://www.anglespace.com.tw/',lead:'為空間賦能，從專業設計開始',
