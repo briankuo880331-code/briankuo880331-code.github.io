@@ -1331,21 +1331,23 @@ a.yw:hover .ynm2 b{transform:none!important}
 .bfa .ichg li:nth-child(-n+2){border-top:0}
 @media (max-width:768px){.bfa .ichg li:nth-child(2){border-top:1px solid var(--border)}}
 
-/* v30 side nav */
+/* v30 side nav (v31 refined) */
 .pnav{display:none}
 @media (min-width:1201px){
-  .pnav{display:flex;flex-direction:column;position:fixed;left:calc(var(--pad)/2 - 1.1rem);top:50%;transform:translate(-.5rem,-50%);z-index:5;padding:.6rem .5rem;border:1px solid transparent;background:transparent;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--expo),background-color .3s,border-color .3s}
+  .pnav{display:flex;flex-direction:column;position:fixed;left:calc(var(--pad)/2 - .6rem);top:50%;transform:translate(-.5rem,-50%);z-index:5;padding:1.25rem 6rem 1.25rem 0;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s var(--expo)}
+  .pnav::before{content:"";position:absolute;inset:0 0 0 calc(-1 * (var(--pad)/2 - .6rem));background:linear-gradient(90deg,var(--bg1) calc(100% - 6rem),rgba(255,255,255,0));opacity:0;transition:opacity .4s;z-index:-1}
   .pnav.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
-  .pnav a{display:flex;align-items:center;gap:.75rem;height:1.35rem;color:var(--ink2)}
-  .pnav i{flex:none;display:block;width:.6rem;height:1px;background:var(--ink3);transition:width .5s var(--expo),background-color .3s}
-  .pnav a.cur i{width:1.2rem;background:var(--white)}
-  .pnav span{display:block;max-width:0;overflow:hidden;white-space:nowrap;font-size:.75rem;opacity:0;transition:max-width .5s var(--expo),opacity .3s}
-  .pnav span b{font-weight:400;color:var(--ink3);margin-right:.5rem}
-  .pnav:hover{background:var(--bg1);border-color:var(--border)}
-  .pnav:hover span{max-width:14rem;opacity:1;padding-right:.5rem}
-  .pnav a.cur span{color:var(--white)}
-  .pnav a:hover i{width:1.2rem;background:var(--white)}
-  .pnav a:hover span{color:var(--white)}
+  .pnav a{display:flex;align-items:center;height:1.5rem;color:var(--ink3);outline:0}
+  .pnav i{flex:none;width:1.25rem;height:1px;position:relative;background:none}
+  .pnav i::after{content:"";position:absolute;left:0;top:0;height:1px;width:.5rem;background:var(--ink3);transition:width .5s var(--expo),background-color .3s}
+  .pnav a.cur i::after,.pnav a:hover i::after{width:1.25rem;background:var(--white)}
+  .pnav span{display:flex;align-items:baseline;gap:.6rem;padding-left:.9rem;white-space:nowrap;font-size:.75rem;letter-spacing:.02em;opacity:0;transform:translateX(-.4rem);transition:opacity .3s,transform .5s var(--expo),color .3s}
+  .pnav span b{font-weight:400;font-size:.6875rem;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .pnav:hover::before{opacity:1}
+  .pnav:hover span{opacity:1;transform:none}
+  .pnav a:nth-child(2) span{transition-delay:.02s}.pnav a:nth-child(3) span{transition-delay:.04s}.pnav a:nth-child(4) span{transition-delay:.06s}.pnav a:nth-child(5) span{transition-delay:.08s}.pnav a:nth-child(6) span{transition-delay:.1s}.pnav a:nth-child(7) span{transition-delay:.12s}.pnav a:nth-child(8) span{transition-delay:.14s}.pnav a:nth-child(9) span{transition-delay:.16s}.pnav a:nth-child(10) span{transition-delay:.18s}.pnav a:nth-child(11) span{transition-delay:.2s}.pnav a:nth-child(12) span{transition-delay:.22s}
+  .pnav a.cur span,.pnav a:hover span{color:var(--white)}
+  .pnav a:focus-visible i::after{width:1.25rem;background:var(--white)}
 }
 </style>
 </head>
@@ -1901,7 +1903,7 @@ a.yw:hover .ynm2 b{transform:none!important}
     post.scrollTop=0; post.classList.remove('vis');
     { const hs=[...post.querySelectorAll('h2.sect')].filter(h=>!h.closest('.pnext'));
       const nav=document.createElement('nav'); nav.className='pnav'; nav.setAttribute('aria-label','段落導覽');
-      nav.innerHTML=hs.map((h,k)=>{ const sm=h.querySelector('small'); const en=(h.childNodes[0].textContent||'').trim(); const zh=sm?sm.textContent.trim():''; return `<a href="#" data-k="${k}"><i></i><span><b>${pad(k+1)}</b>${zh||en}</span></a>`; }).join('');
+      nav.innerHTML=hs.map((h,k)=>{ const sm=h.querySelector('small'); const en=(h.childNodes[0].textContent||'').trim(); const zh=sm?sm.textContent.trim():''; return `<a href="#" data-k="${k}"><i></i><span><b>${pad(k+1)}</b>${({'我負責的部分與成果':'負責與成果','永續 ESG':'ESG 永續'})[zh]||zh||en}</span></a>`; }).join('');
       post.appendChild(nav);
       const items=[...nav.children];
       items.forEach((it,k)=>it.addEventListener('click',e=>{ e.preventDefault(); const t=hs[k].closest('section,.pch,.pov')||hs[k]; post.scrollTo({top:t.getBoundingClientRect().top+post.scrollTop-70,behavior:'smooth'}); }));
